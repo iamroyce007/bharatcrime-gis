@@ -1,0 +1,61 @@
+{
+  "dataset_id": "demo_synthetic_v1",
+  "name": "DEMO \u2014 Synthetic district crime panel 2015\u20132024",
+  "kind": "demo",
+  "provider": "BharatCrime GIS demo generator (synthetic)",
+  "source_url": null,
+  "license": "CC0 (synthetic)",
+  "description": "DEMO DATA \u2014 NOT OFFICIAL NCRB DATA. Synthetic values for software demonstration only. Real geoBoundaries district geometry with synthetic counts, population, context variables, state-level monthly series and synthetic point locations for 20 urban districts.",
+  "geographic_level": "district",
+  "limitations": [
+    "All numeric values are synthetic and must not be interpreted as Indian crime statistics.",
+    "Context variables (road density, POI density, nightlights, urbanisation) are synthetic.",
+    "Point locations are random draws used only to demonstrate KDE."
+  ],
+  "notice": "DEMO DATA \u2014 NOT OFFICIAL NCRB DATA. Synthetic values for software demonstration only.",
+  "imported_at": "2026-09-17T01:09:24+00:00",
+  "source_files": [
+    "data/demo/raw/DEMO_district_ipc_crimes_2015_2024.csv",
+    "data/demo/raw/DEMO_district_population_2015_2024.csv"
+  ],
+  "files": [
+    "crime_records.csv.gz",
+    "population.csv.gz",
+    "context_features.csv.gz",
+    "monthly_records.csv.gz",
+    "points.csv.gz"
+  ],
+  "coverage": {
+    "records_accepted": 96070,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "states_covered": 36,
+    "districts_covered": 735,
+    "categories": [
+      "attempt_to_murder",
+      "auto_theft",
+      "burglary",
+      "cheating_fraud",
+      "crimes_against_women",
+      "cyber_crime",
+      "hurt",
+      "kidnapping_abduction",
+      "murder",
+      "other_ipc",
+      "riots",
+      "robbery",
+      "theft"
+    ],
+    "records_without_district_geometry": 520
+  }
+}

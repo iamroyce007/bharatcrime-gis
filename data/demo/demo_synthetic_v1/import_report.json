@@ -1,0 +1,126 @@
+{
+  "rows_imported": 7753,
+  "detected_layout": "wide",
+  "detected_columns": {
+    "state": "STATE/UT",
+    "district": "DISTRICT",
+    "year": "YEAR",
+    "category": null,
+    "count": null,
+    "population": null
+  },
+  "category_columns": {
+    "MURDER": "murder",
+    "ATTEMPT TO MURDER": "attempt_to_murder",
+    "HURT/GREVIOUS HURT": "hurt",
+    "KIDNAPPING & ABDUCTION": "kidnapping_abduction",
+    "RIOTS": "riots",
+    "ROBBERY": "robbery",
+    "BURGLARY": "burglary",
+    "THEFT": "theft",
+    "AUTO THEFT": "auto_theft",
+    "CHEATING": "cheating_fraud",
+    "CYBER CRIMES": "cyber_crime",
+    "CRIMES AGAINST WOMEN": "crimes_against_women",
+    "OTHER IPC CRIMES": "other_ipc"
+  },
+  "total_columns": [
+    "TOTAL IPC CRIMES"
+  ],
+  "unmapped_columns": [],
+  "warnings": [
+    "1 police units without district boundaries (e.g. GRP/Railways) are kept in state totals but excluded from district maps.",
+    "13 duplicate (state, unit, year, category) records: first occurrence kept, none summed.",
+    "\u26a0 Population denominator missing for 6 districts \u2014 rates not shown for them."
+  ],
+  "errors": [],
+  "invalid_year_rows": 1,
+  "missing_count_values": 0,
+  "invalid_count_values": 0,
+  "unknown_states": [],
+  "state_match_methods": {
+    "exact": 36
+  },
+  "aggregate_rows_skipped": 360,
+  "district_match_methods": {
+    "exact": 7200,
+    "alias": 140,
+    "commissionerate": 10,
+    "non_territorial": 40,
+    "unmatched": 1
+  },
+  "unknown_districts": [
+    {
+      "district": "EXAMPLE NAGAR (DEMO UNKNOWN DISTRICT)",
+      "state_code": "MP",
+      "years": [
+        2015
+      ]
+    }
+  ],
+  "matches_for_review": [
+    {
+      "input": "TRIVANDRUM COMMR.",
+      "state_code": "KL",
+      "year": 2015,
+      "matched_id": "KL-thiruvananthapuram",
+      "method": "commissionerate",
+      "score": 100,
+      "notes": [
+        "Historical name",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    }
+  ],
+  "non_territorial_units": [
+    "G.R.P."
+  ],
+  "duplicate_records": 13,
+  "rows_where_categories_exceed_total": 0,
+  "records_accepted": 96070,
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "states_covered": 36,
+  "districts_covered": 735,
+  "categories": [
+    "attempt_to_murder",
+    "auto_theft",
+    "burglary",
+    "cheating_fraud",
+    "crimes_against_women",
+    "cyber_crime",
+    "hurt",
+    "kidnapping_abduction",
+    "murder",
+    "other_ipc",
+    "riots",
+    "robbery",
+    "theft"
+  ],
+  "records_without_district_geometry": 520,
+  "population_import": {
+    "rows": 7290,
+    "warnings": [],
+    "unmatched_or_invalid": 0
+  },
+  "generator_seed": 20240917,
+  "population_available": true,
+  "districts_missing_population": [
+    "AR-east-siang",
+    "DL-east",
+    "JK-kishtwar",
+    "KL-thiruvananthapuram",
+    "OD-jagatsinghapur",
+    "UP-jalaun"
+  ]
+}
