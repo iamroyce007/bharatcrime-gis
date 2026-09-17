@@ -1,0 +1,55 @@
+# One command development environment:  docker compose up
+# UI http://localhost:5173 · API http://localhost:8000/docs · PostGIS localhost:5432
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bharatcrime}
+      POSTGRES_USER: ${POSTGRES_USER:-bharatcrime}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bharatcrime}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bharatcrime} -d ${POSTGRES_DB:-bharatcrime}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      BCG_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-bharatcrime}:${POSTGRES_PASSWORD:-bharatcrime}@db:5432/${POSTGRES_DB:-bharatcrime}
+      BCG_STORE_BACKEND: ${BCG_STORE_BACKEND:-auto}
+      BCG_DATA_DIR: /app/data
+      BCG_CORS_ORIGINS: http://localhost:5173
+      UVICORN_RELOAD: "1"
+    volumes:
+      - ./backend:/app/backend
+      - ./scripts:/app/scripts
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    environment:
+      VITE_API_PROXY: http://backend:8000
+    volumes:
+      - ./frontend/src:/app/frontend/src
+      - ./frontend/index.html:/app/frontend/index.html
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
