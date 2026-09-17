@@ -1,0 +1,68 @@
+state_code,alias,district_id,note
+KA,Bengaluru,KA-bangalore,Renamed 2014 (Bangalore -> Bengaluru)
+KA,Bengaluru Urban,KA-bangalore,Renamed 2014 (Bangalore -> Bengaluru)
+KA,Bangalore Urban,KA-bangalore,
+KA,Bangalore City,KA-bangalore,NCRB commissionerate label
+KA,Bengaluru City,KA-bangalore,NCRB commissionerate label
+KA,Bengaluru Rural,KA-bangalore-rural,Renamed 2014
+KA,Belagavi,KA-belgaum,Renamed 2014
+KA,Ballari,KA-bellary,Renamed 2014
+KA,Vijayapura,KA-bijapur,Renamed 2014
+KA,Chikkamagaluru,KA-chikmagalur,Renamed 2014
+KA,Kalaburagi,KA-gulbarga,Renamed 2014
+KA,Mysuru,KA-mysore,Renamed 2014
+KA,Shivamogga,KA-shimoga,Renamed 2014
+KA,Tumakuru,KA-tumkur,Renamed 2014
+MH,Bombay,MH-mumbai,Historical name
+MH,Mumbai City,MH-mumbai,
+MH,Greater Mumbai,MH-mumbai,Commissionerate spans Mumbai City and Mumbai Suburban
+MH,Ahmednagar,MH-ahmadnagar,Spelling variant
+MH,Ahilyanagar,MH-ahmadnagar,Renamed 2024
+WB,Calcutta,WB-kolkata,Historical name
+WB,Howrah,WB-haora,Spelling variant
+WB,Hooghly,WB-hugli,Spelling variant
+WB,Darjeeling,WB-darjiling,Spelling variant
+WB,Cooch Behar,WB-koch-bihar,Spelling variant
+WB,Malda,WB-maldah,Spelling variant
+WB,Purulia,WB-puruliya,Spelling variant
+WB,24 Parganas North,WB-north-twenty-four-parganas,NCRB label
+WB,24 Parganas South,WB-south-twenty-four-parganas,NCRB label
+WB,North 24 Parganas,WB-north-twenty-four-parganas,
+WB,South 24 Parganas,WB-south-twenty-four-parganas,
+WB,Burdwan,WB-barddhaman,Pre-2017 Burdwan split into Purba/Paschim Bardhaman
+WB,Purba Bardhaman,WB-barddhaman,
+WB,Paschim Bardhaman,WB-paschim-barddhaman,
+WB,East Midnapore,WB-purba-medinipur,
+WB,West Midnapore,WB-paschim-medinipur,
+TN,Madras,TN-chennai,Historical name
+TG,Hyderabad,TG-hydrabad,Boundary source spells 'Hydrabad'
+TG,Hyderabad City,TG-hydrabad,NCRB commissionerate label
+TG,Ranga Reddy,TG-rangareddy,Spelling variant
+TG,Cyberabad,TG-rangareddy,Commissionerate approximated to Rangareddy; spans multiple districts
+TG,Rachakonda,TG-medchal,Commissionerate approximated to Medchal; spans multiple districts
+TG,Warangal,TG-warangal-u,Pre-2016 Warangal split into Urban/Rural
+TG,Warangal Urban,TG-warangal-u,
+TG,Warangal Rural,TG-warangal-r,
+TG,Hanumakonda,TG-warangal-u,Renamed 2021
+HR,Gurugram,HR-gurgaon,Renamed 2016
+HR,Nuh,HR-mewat,Renamed 2016
+UP,Prayagraj,UP-allahabad,Renamed 2018
+UP,Ayodhya,UP-faizabad,Renamed 2018
+UP,Kanpur,UP-kanpur-nagar,
+GJ,Ahmedabad,GJ-ahmadabad,Spelling variant
+GJ,Baroda,GJ-vadodara,Historical name
+KL,Trivandrum,KL-thiruvananthapuram,Historical name
+KL,Calicut,KL-kozhikode,Historical name
+KL,Quilon,KL-kollam,Historical name
+KL,Palghat,KL-palakkad,Historical name
+KL,Trichur,KL-thrissur,Historical name
+KL,Cochin,KL-ernakulam,Commissionerate approximated to Ernakulam
+KL,Kochi,KL-ernakulam,Commissionerate approximated to Ernakulam
+AP,Nellore,AP-sri-potti-sriramulu-nellore,Official name differs
+AP,SPSR Nellore,AP-sri-potti-sriramulu-nellore,
+AP,Cuddapah,AP-kadapa-ysr,Historical name
+AP,Kadapa,AP-kadapa-ysr,
+AP,YSR Kadapa,AP-kadapa-ysr,
+AP,Ananthapuramu,AP-anantapur,Renamed
+AP,Vizag,AP-visakhapatnam,
+MP,Narmadapuram,MP-hoshangabad,Renamed 2022

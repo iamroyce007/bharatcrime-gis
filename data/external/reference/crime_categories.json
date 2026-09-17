@@ -1,0 +1,28 @@
+{
+  "_about": "Crime-category taxonomy used by BharatCrime GIS. 'ncrb_aliases' are normalised column headers / category labels seen in NCRB 'Crime in India' district tables and data.gov.in releases. Totals are listed under 'total_aliases' and are never stored as categories (to avoid double counting).",
+  "categories": [
+    {"id": "murder", "label": "Murder", "group": "Violent", "ipc": "302", "ncrb_aliases": ["murder"]},
+    {"id": "attempt_to_murder", "label": "Attempt to Murder", "group": "Violent", "ipc": "307", "ncrb_aliases": ["attempt to murder", "attempt to commit murder"]},
+    {"id": "culpable_homicide", "label": "Culpable Homicide not amounting to Murder", "group": "Violent", "ipc": "304", "ncrb_aliases": ["culpable homicide not amounting to murder", "culpable homicide"]},
+    {"id": "hurt", "label": "Hurt / Grievous Hurt", "group": "Violent", "ipc": "323-333", "ncrb_aliases": ["hurt", "hurt grevious hurt", "hurt grievous hurt", "grievous hurt", "assault"]},
+    {"id": "kidnapping_abduction", "label": "Kidnapping & Abduction", "group": "Violent", "ipc": "363-369", "ncrb_aliases": ["kidnapping abduction", "kidnapping and abduction", "kidnapping & abduction"]},
+    {"id": "riots", "label": "Riots", "group": "Public order", "ipc": "147-151", "ncrb_aliases": ["riots", "rioting"]},
+    {"id": "dacoity", "label": "Dacoity", "group": "Property", "ipc": "395-398", "ncrb_aliases": ["dacoity", "preparation and assembly for dacoity"]},
+    {"id": "robbery", "label": "Robbery", "group": "Property", "ipc": "392-394", "ncrb_aliases": ["robbery"]},
+    {"id": "burglary", "label": "Burglary", "group": "Property", "ipc": "449-452, 454, 455, 457-460", "ncrb_aliases": ["burglary", "house breaking", "criminal trespass burglary"]},
+    {"id": "theft", "label": "Theft", "group": "Property", "ipc": "379-382", "ncrb_aliases": ["theft", "other theft"]},
+    {"id": "auto_theft", "label": "Auto / Motor Vehicle Theft", "group": "Property", "ipc": "379", "ncrb_aliases": ["auto theft", "motor vehicle theft", "vehicle theft"]},
+    {"id": "cheating_fraud", "label": "Cheating / Fraud", "group": "Economic", "ipc": "415-420", "ncrb_aliases": ["cheating", "fraud", "cheating fraud", "forgery cheating fraud"]},
+    {"id": "criminal_breach_of_trust", "label": "Criminal Breach of Trust", "group": "Economic", "ipc": "406-409", "ncrb_aliases": ["criminal breach of trust"]},
+    {"id": "counterfeiting", "label": "Counterfeiting", "group": "Economic", "ipc": "231-254, 489A-489D", "ncrb_aliases": ["counterfeiting", "counterfieting"]},
+    {"id": "arson", "label": "Arson", "group": "Property", "ipc": "435, 436, 438", "ncrb_aliases": ["arson"]},
+    {"id": "crimes_against_women", "label": "Crimes against Women (aggregate)", "group": "Crimes against women", "ipc": "various", "ncrb_aliases": ["crimes against women", "crime against women"]},
+    {"id": "dowry_deaths", "label": "Dowry Deaths", "group": "Crimes against women", "ipc": "304B", "ncrb_aliases": ["dowry deaths"]},
+    {"id": "cruelty_by_husband_relatives", "label": "Cruelty by Husband or Relatives", "group": "Crimes against women", "ipc": "498A", "ncrb_aliases": ["cruelty by husband or his relatives", "cruelty by husband or relatives"]},
+    {"id": "causing_death_by_negligence", "label": "Causing Death by Negligence", "group": "Other", "ipc": "304A", "ncrb_aliases": ["causing death by negligence"]},
+    {"id": "cyber_crime", "label": "Cyber Crime", "group": "Economic", "ipc": "IT Act / IPC", "ncrb_aliases": ["cyber crime", "cyber crimes", "cybercrime"]},
+    {"id": "other_ipc", "label": "Other IPC Crimes", "group": "Other", "ipc": "various", "ncrb_aliases": ["other ipc crimes", "other ipc"]}
+  ],
+  "total_aliases": ["total ipc crimes", "total cognizable ipc crimes", "total", "grand total", "total crimes"],
+  "excluded_columns": ["state ut", "states uts", "state", "district", "year", "sl no", "s no", "sno", "population", "rate", "chargesheeting rate"]
+}
