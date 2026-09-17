@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import routes_crimes, routes_data, routes_geo, routes_spatial
+from app.api import routes_crimes, routes_data, routes_geo, routes_justice, routes_spatial
 from app.core.config import get_settings
 from app.schemas.common import HealthOut
 from app.services.store import DatasetNotFound, get_store
@@ -72,5 +72,5 @@ def about():
             "geography": get_store().geography_manifest()}
 
 
-for r in (routes_geo.router, routes_crimes.router, routes_spatial.router, routes_data.router):
+for r in (routes_geo.router, routes_crimes.router, routes_spatial.router, routes_justice.router, routes_data.router):
     app.include_router(r, prefix="/api")
