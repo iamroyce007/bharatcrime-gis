@@ -1,0 +1,37 @@
+id,name,source_name,type,area_km2,label_lon,label_lat
+AN,Andaman and Nicobar Islands,Andaman and Nicobar Islands,UT,7303.92,92.4889,10.7064
+AP,Andhra Pradesh,Andhra Pradesh,State,163159.24,79.6214,15.896
+AR,Arunachal Pradesh,Arunāchal Pradesh,State,82095.42,95.0284,28.0556
+AS,Assam,Assam,State,78490.22,90.7599,26.0541
+BR,Bihar,Bihār,State,94191.4,86.124,25.9054
+CG,Chhattisgarh,Chhattīsgarh,State,135152.19,81.5067,20.9432
+CH,Chandigarh,Chandīgarh,UT,114.43,76.7844,30.7308
+DH,Dadra and Nagar Haveli and Daman and Diu,Dādra and Nagar Haveli and Damān and Diu,UT,586.75,70.9341,20.7207
+DL,Delhi,Delhi,UT,1485.73,77.1235,28.6456
+GA,Goa,Goa,State,3621.42,74.102,15.3518
+GJ,Gujarat,Gujarāt,State,185149.16,72.0143,22.4156
+HP,Himachal Pradesh,Himāchal Pradesh,State,55692.11,77.3492,31.8172
+HR,Haryana,Haryāna,State,44193.92,76.0515,29.2921
+JH,Jharkhand,Jhārkhand,State,79865.6,85.1696,23.6591
+JK,Jammu and Kashmir,Jammu and Kashmīr,UT,54677.67,74.9243,33.6935
+KA,Karnataka,Karnātaka,State,191776.95,75.5348,15.0271
+KL,Kerala,Kerala,State,38808.04,76.43,10.5424
+LA,Ladakh,Ladākh,UT,167467.22,77.6569,34.709
+LD,Lakshadweep,Lakshadweep,UT,28.81,73.6772,10.8097
+MH,Maharashtra,Mahārāshtra,State,307492.62,75.3712,18.8191
+ML,Meghalaya,Meghālaya,State,22414.79,91.2647,25.5744
+MN,Manipur,Manipur,State,22321.72,93.8654,24.7615
+MP,Madhya Pradesh,Madhya Pradesh,State,308215.39,79.3958,23.9692
+MZ,Mizoram,Mizoram,State,21093.9,92.8664,23.2288
+NL,Nagaland,Nāgāland,State,16574.64,94.5546,26.1163
+OD,Odisha,Odisha,State,155609.36,84.4801,20.1907
+PB,Punjab,Punjab,State,50354.86,75.5845,31.0267
+PY,Puducherry,Puducherry,UT,501.25,79.8067,10.9154
+RJ,Rajasthan,Rājasthān,State,342166.64,73.821,26.6368
+SK,Sikkim,Sikkim,State,7105.53,88.4583,27.6056
+TG,Telangana,Telangāna,State,112082.79,79.2975,17.8762
+TN,Tamil Nadu,Tamil Nādu,State,130207.18,78.35,10.8216
+TR,Tripura,Tripura,State,10402.41,91.557,23.7331
+UK,Uttarakhand,Uttarākhand,State,53415.03,79.3178,30.0886
+UP,Uttar Pradesh,Uttar Pradesh,State,241059.12,80.7789,27.1376
+WB,West Bengal,West Bengal,State,85189.67,88.1003,24.3886

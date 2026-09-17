@@ -1,0 +1,23 @@
+{
+  "states": {
+    "source": "geoBoundaries gbOpen IND ADM1 (DataMeet India community, Election Commission of India)",
+    "license": "CC BY 2.5 IN",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/IND/ADM1/",
+    "geography_version": "geoBoundaries-IND-ADM1@9469f09",
+    "effective_year": 2020,
+    "count": 36
+  },
+  "districts": {
+    "source": "geoBoundaries gbOpen IND ADM2 (Pathways Data Pvt. Ltd., lgdirectory.gov.in)",
+    "license": "ODbL 1.0",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/IND/ADM2/",
+    "geography_version": "geoBoundaries-IND-ADM2@9469f09",
+    "effective_year": 2021,
+    "count": 735
+  },
+  "simplification": {
+    "method": "shapely.coverage_simplify",
+    "tolerance_deg": 0.01
+  },
+  "disclaimer": "Boundaries are from geoBoundaries (open, community/government-derived) and are used for statistical aggregation only. They are not an authoritative depiction of India's external or internal boundaries; refer to Survey of India for official maps."
+}
