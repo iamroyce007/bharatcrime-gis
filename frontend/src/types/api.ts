@@ -464,3 +464,65 @@ export interface LayerCatalog {
   raster: { id: string; label: string; geometry: string; available: boolean; how_to_import: string }[];
   note: string;
 }
+
+export interface JusticeRateInfo {
+  id: string;
+  label: string;
+  unit: string;
+  stage?: string;
+  definition: string;
+  caveat: string;
+  available?: boolean;
+  reason?: string | null;
+}
+
+export interface JusticeCatalog {
+  dataset: DatasetRef;
+  years: number[];
+  levels: Level[];
+  categories: { id: string; label: string }[];
+  measures: { id: string; label: string }[];
+  rates: JusticeRateInfo[];
+  sources: { source: string | null; stage: string | null; years: number[] | null; records_accepted: number | null; rate_validation: { checked: number; mismatches: number; examples: { rate: string; state_code: string; year: number; published: number; recomputed: number }[] } | null; warnings: string[] | null }[];
+  provenance: { provider: string | null; source_url: string | null; license: string | null; imported_at: string | null; kind: DatasetKind; notice: string | null };
+  ethics_note: string;
+}
+
+export interface JusticeRateValue {
+  id: string;
+  name: string;
+  value: number | null;
+  numerator: number | null;
+  denominator: number | null;
+  published: number | null;
+}
+
+export interface JusticeRates {
+  rate: JusticeRateInfo;
+  year: number;
+  level: Level;
+  category: string;
+  years_available: number[];
+  values: JusticeRateValue[];
+  breaks: number[];
+  national: { value: number; numerator: number; denominator: number } | null;
+  warnings: string[];
+  ethics_note: string;
+  aggregation: string;
+}
+
+export interface JusticeTrends {
+  rate: JusticeRateInfo;
+  category: string;
+  level: Level;
+  series: { id: string; name: string; points: { year: number; value: number | null; numerator: number | null; denominator: number | null }[] }[];
+}
+
+export interface JusticeDataset {
+  dataset_id: string;
+  name: string;
+  kind: DatasetKind;
+  provider: string | null;
+  notice: string | null;
+  justice_coverage: { records: number; years: number[]; states_covered: number; measures: string[] } | null;
+}

@@ -1,5 +1,5 @@
 import type {
-  Category, Choropleth, Clusters, CrimeRecord, DataQuality, Dataset, DistrictInfo, DistrictProfile, Distribution, Envelope, Hotspots,
+  Category, Choropleth, JusticeCatalog, JusticeDataset, JusticeRates, JusticeTrends, Clusters, CrimeRecord, DataQuality, Dataset, DistrictInfo, DistrictProfile, Distribution, Envelope, Hotspots,
   KdeResult, LayerCatalog, MLRun, MLStatus, MoranSeries, Page, PointClusters, PointCoverage, Ranking, Relationship,
   RelationshipVariable, SearchHit, SeasonalProfile, StateInfo, Summary, Trends, WeekdayProfile,
 } from "@/types/api";
@@ -92,4 +92,9 @@ export const api = {
     return res.json() as Promise<{ status: string; dataset_id?: string; report: Record<string, unknown> }>;
   },
   exportUrl: (kind: "csv" | "geojson", p: Params) => buildUrl(`/api/export/${kind}`, p),
+  justiceDatasets: () => getJson<JusticeDataset[]>("/api/justice/datasets"),
+  justiceCatalog: (dataset?: string) => getJson<Envelope<JusticeCatalog>>("/api/justice/catalog", { dataset }),
+  justiceRates: (p: Params) => getJson<Envelope<JusticeRates>>("/api/justice/rates", p),
+  justiceTrends: (p: Params) => getJson<Envelope<JusticeTrends>>("/api/justice/trends", p),
+  justiceExportUrl: (p: Params) => buildUrl("/api/justice/export.csv", p),
 };
