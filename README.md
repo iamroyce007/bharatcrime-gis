@@ -41,6 +41,7 @@
 | **District Comparison** | District crime fingerprint, radar vs state/national composition, neighbours, cosine/Jensen–Shannon similarity, A-vs-B comparison |
 | **Spatial Clusters** | K-Means (silhouette-selected k), DBSCAN, HDBSCAN on standardised district feature vectors; neutral "Cluster A/B/C" profiles; PCA view |
 | **Spatial Relationships** | Pearson (Fisher CI), Spearman, OLS with HC3 SEs, Moran's I on residuals, explicit association ≠ causation notes |
+| **Arrests & Convictions** | Official NCRB State/UT charge-sheeting, investigation pendency, conviction, trial pendency and persons-level rates (2017–2023), recomputed from counts and validated against published rates |
 | **ML Analysis** | Persistence baseline, Poisson GLM, Random Forest, XGBoost on district-year panels; strict temporal split + rolling-origin CV; feature importance and SHAP |
 | **Data Explorer** | Data-quality panel (unknown districts/states, duplicates, missing denominators, invalid coordinates, coverage matrix, matches for review), record browser, validated upload |
 | **Data Sources / Methodology / About** | Provenance of every dataset, source registry, research-style methodology with formulas, ethics & limitations |
@@ -191,6 +192,26 @@ The importer:
 
 Uploads through the UI (Data Explorer → Upload) use the same importer and are stored as `kind=uploaded`.
 
+### Official NCRB arrest, charge-sheeting and conviction tables
+
+These are real government figures — no synthetic values are used for this module.
+
+1. Create a free API key at [data.gov.in](https://www.data.gov.in) (sign in → *My Account* → *API key*) and add `DATA_GOV_IN_API_KEY=...` to `.env`.
+2. Download the tables (State/UT-wise police disposal 17A.2, court disposal 18A.2, disposal of persons arrested 19A.6, editions 2017–2023):
+
+```bash
+python scripts/ingestion/fetch_ncrb_datagovin.py --list
+python scripts/ingestion/fetch_ncrb_datagovin.py
+```
+
+3. Import them as one official dataset (table type detected from columns, year from the file name):
+
+```bash
+python scripts/ingestion/import_ncrb_justice.py
+```
+
+The import report lists unmapped columns, skipped national/State total rows, unknown States and every published rate that differs from the recomputation by more than 0.15 percentage points. You can also download the CSVs manually from the data.gov.in resource pages into `data/raw/ncrb/<year>/`, or attach tables to a crime dataset with `import_ncrb.py <crime table> --justice <tables...>`.
+
 ## 9. Running the application
 
 | Command | Purpose |
@@ -259,6 +280,9 @@ Interactive OpenAPI docs at `/docs`. Every analytical response is wrapped as `{d
 | GET | `/api/temporal/monthly`, `/api/temporal/weekday` | STL seasonality, weekday χ² |
 | GET | `/api/spatial-analysis?variable&year&category&response` | correlation, OLS, residual Moran's I |
 | GET | `/api/layers`, `/api/layers/{id}?bbox` | context layer catalogue / bbox-filtered OSM features |
+| GET | `/api/justice/datasets`, `/api/justice/catalog` | datasets with justice tables; available rates (with reasons when unavailable), years, provenance, rate validation |
+| GET | `/api/justice/rates?rate&year&category&level` | recomputed rate per State/UT with numerator, denominator and NCRB published value |
+| GET | `/api/justice/trends?rate&ids&category` · `/api/justice/export.csv` | national + selected State/UT series · labelled CSV |
 | GET | `/api/ml/status` · POST `/api/ml/train` · GET `/api/ml/results?run_id` | ML runs |
 | GET | `/api/data-quality` | data-quality report |
 | GET | `/api/export/csv`, `/api/export/geojson` | labelled exports (PNG and PDF are generated client-side) |
@@ -271,6 +295,7 @@ Expensive analytics are TTL-cached per dataset; responses are gzip-compressed.
 |---|---|---|---|
 | Crime in India | NCRB, Ministry of Home Affairs | GoI publication | https://www.ncrb.gov.in/crime-in-india.html |
 | District-wise IPC/SLL crimes | NCRB via OGD Platform India | GODL-India | https://www.data.gov.in/ |
+| Crime in India tables 17A.2 / 18A.2 / 19A.6 (2017–2023) | NCRB via OGD Platform India | GODL-India | https://www.data.gov.in/catalog/crime-india-2023 |
 | Census 2011 PCA | Office of the Registrar General & Census Commissioner | GoI | https://censusindia.gov.in/ |
 | Local Government Directory | Ministry of Panchayati Raj | GoI | https://lgdirectory.gov.in/ |
 | geoBoundaries IND ADM1/ADM2 (bundled) | geoBoundaries (DataMeet/ECI; Pathways/LGD) | CC BY 2.5 IN / ODbL 1.0 | https://www.geoboundaries.org/ |

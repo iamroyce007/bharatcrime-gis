@@ -11,7 +11,7 @@ const PIPELINE = ["Data ingestion", "Cleaning", "Geographic matching", "Normalis
 const TOC = [
   ["pipeline", "Pipeline"], ["ingestion", "Ingestion & cleaning"], ["matching", "Geographic matching"], ["normalisation", "Population normalisation"],
   ["kde", "Kernel density"], ["moran", "Moran's I"], ["gistar", "Getis–Ord Gi*"], ["dbscan", "DBSCAN / HDBSCAN / K-Means"],
-  ["relationships", "Relationships"], ["ml", "XGBoost & validation"], ["shap", "SHAP"], ["ethics", "Ethics & limitations"],
+  ["relationships", "Relationships"], ["justice", "Arrest & conviction rates"], ["ml", "XGBoost & validation"], ["shap", "SHAP"], ["ethics", "Ethics & limitations"],
 ];
 
 export default function Methodology() {
@@ -86,6 +86,12 @@ export default function Methodology() {
 
           <h2 id="relationships">Spatial relationship analysis</h2>
           <p>Pearson's r (on log scales, with Fisher-z confidence intervals) and Spearman's ρ quantify association; an OLS model with HC3 robust standard errors estimates an elasticity. Moran's I on the residuals checks independence — significant residual autocorrelation means OLS inference is over-confident and a spatial lag/error model is needed. District similarity uses cosine similarity of category-share vectors, <code>cos(p,q) = p·q / (‖p‖‖q‖)</code>, with Jensen–Shannon distance as a divergence-based check.</p>
+
+          <h2 id="justice">Arrest, charge-sheeting and conviction rates</h2>
+          <p>Imported from NCRB <i>Crime in India</i> State/UT tables 17A (police disposal of IPC cases), 18A (court disposal) and 19A (disposal of persons arrested) via data.gov.in. Only counts are stored; each rate is recomputed and validated against NCRB's published value (differences above 0.15 percentage points are reported).</p>
+          <div className="formula">{"Charge-sheeting rate = cases charge-sheeted ÷ total cases disposed off by police × 100      (17A: Col.18 ÷ Col.19)\nConviction rate      = cases convicted ÷ cases in which trials were completed × 100       (18A: Col.15 ÷ Col.18)\nTrial pendency       = cases pending trial at year end ÷ total cases for trial × 100     (18A: Col.20 ÷ Col.5)\nInvestigation pendency = cases pending investigation at year end ÷ total for investigation × 100\nPersons conviction rate = persons convicted ÷ (convicted + acquitted + discharged) × 100  (19A)"}</div>
+          <p><b>Aggregation.</b> Rates for India or any group of States are ratios of summed components, Σ numerator ÷ Σ denominator — never averages of State rates, which would weight small UTs like large States. Published totals rows (e.g. "Total (All India)") are skipped and recomputed from States/UTs so every figure has the same coverage.</p>
+          <p><b>Interpretation.</b> Disposals in a year relate to cases registered over many earlier years; a conviction rate describes court outcomes of trials completed that year, not the fate of that year's reported crime. Persons are counted per case. These indicators describe the functioning of police and courts for aggregate units — never the guilt of any individual or group.</p>
 
           <h2 id="ml">XGBoost and temporal validation</h2>
           <div className="formula">{"ŷᵢ,t = Σₖ fₖ(xᵢ,t),  fₖ ∈ regression trees\nobj = Σ ℓ_Poisson(yᵢ,t, ŷᵢ,t) + Σₖ [ γTₖ + ½λ‖wₖ‖² ]"}</div>
