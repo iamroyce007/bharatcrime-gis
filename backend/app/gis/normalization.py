@@ -32,6 +32,24 @@ def normalize_text(value: str | None) -> str:
     return _SPACES.sub(" ", text).strip()
 
 
+_PAREN_COL = re.compile(r"\([^()]*\bcols?\b[^()]*\)", re.I)
+_COL_TOKENS = re.compile(r"\bcols?\s+\d+\b")
+_SECTION = re.compile(r"\b(u s |under )?(secs?|sections?)\s+\d+[a-z]?(\s*(and|to|\d+[a-z]?)\b)*(\s*(of )?ipc)?\b")
+_TRAILING_NUM = re.compile(r"(\s+\d+)+$")
+
+
+def header_key(raw) -> str:
+    """Normalise an NCRB table header or crime-head label: drop column references and formulas
+    ('Total Cases for Trial (Col.3+Col.4) - (Col. 5)'), API field-name underscores, IPC section references
+    ('Murder (Sec.302 IPC)') and trailing numbers."""
+    text = _PAREN_COL.sub(" ", str(raw))
+    key = normalize_text(text)
+    key = _COL_TOKENS.sub(" ", key)
+    key = _SECTION.sub(" ", key)
+    key = _SPACES.sub(" ", key).strip()
+    return _TRAILING_NUM.sub("", key).strip()
+
+
 def ascii_name(value: str) -> str:
     """Display-friendly name without diacritics, keeping original capitalisation."""
     text = unicodedata.normalize("NFKD", value)

@@ -29,7 +29,7 @@ from typing import Literal
 import numpy as np
 import pandas as pd
 
-from app.gis.normalization import normalize_text
+from app.gis.normalization import header_key, normalize_text
 from app.services import reference
 
 log = logging.getLogger(__name__)
@@ -106,8 +106,9 @@ def detect_layout(columns: list[str]) -> dict:
         "population": _col(cols, POP_COLS),
     }
     used = {v for v in info.values() if v}
-    info["category_columns"] = {c: lookup[c] for c in columns if c in lookup and c not in used}
-    info["total_columns"] = [c for c in columns if c in totals]
+    info["category_columns"] = {c: lookup.get(c) or lookup[header_key(c)] for c in columns
+                                if (c in lookup or header_key(c) in lookup) and c not in used}
+    info["total_columns"] = [c for c in columns if c in totals or header_key(c) in totals]
     info["unmapped_columns"] = [c for c in columns if c not in used and c not in info["category_columns"]
                                 and c not in info["total_columns"] and c not in excluded]
     if info["category"] and info["count"]:
@@ -125,9 +126,90 @@ def _to_count(series: pd.Series) -> pd.Series:
     return pd.to_numeric(cleaned, errors="coerce")
 
 
-def import_crime_table(raw: pd.DataFrame, *, max_year: int | None = None, fuzzy_threshold: float = 88) -> ImportResult:
+AGGREGATE_UNIT_NAMES = {"total", "total district s", "zz total", "state total", "total districts"}
+
+
+def is_aggregate_state_label(value) -> bool:
+    """NCRB national/UT roll-up rows such as 'TOTAL (STATES)', 'TOTAL (ALL INDIA)'."""
+    key = normalize_text(value)
+    return key.startswith("total") or key in {"all india", "india", "grand total"}
+
+
+def _validate_years(long: pd.DataFrame, year_col: str, max_year: int, report: dict) -> pd.DataFrame:
+    long = long.copy()
+    long["year"] = pd.to_numeric(long[year_col], errors="coerce")
+    bad_year = long["year"].isna() | (long["year"] < MIN_YEAR) | (long["year"] > max_year) | (long["year"] % 1 != 0)
+    report["invalid_year_rows"] = int(long.loc[bad_year, "source_row"].nunique())
+    long = long[~bad_year].copy()
+    long["year"] = long["year"].astype(int)
+    return long
+
+
+def _resolve_geography(long: pd.DataFrame, state_col: str, district_col: str | None, fuzzy_threshold: float,
+                       report: dict) -> pd.DataFrame:
+    """state normalisation -> district normalisation -> boundary match. Adds state_code, district_id, unit_name,
+    match_method; drops unmatched and aggregate rows and records every decision in `report`."""
+    long = long.copy()
+    sn = reference.state_normalizer()
+    state_raw = long[state_col].astype(str)
+    aggregate_state = state_raw.map(is_aggregate_state_label)
+    report["aggregate_state_rows_skipped"] = int(long.loc[aggregate_state, "source_row"].nunique())
+    long, state_raw = long[~aggregate_state], state_raw[~aggregate_state]
+    state_matches = {s: sn.match(s) for s in state_raw.unique()}
+    long["state_code"] = state_raw.map(lambda s: state_matches[s].id)
+    report["unknown_states"] = sorted([s for s, m in state_matches.items() if not m.matched])
+    report["state_match_methods"] = pd.Series([m.method for m in state_matches.values()], dtype=object).value_counts().to_dict()
+    long["state_label"] = state_raw
+    long = long[long["state_code"].notna()]
+
+    dn = reference.district_normalizer()
+    unmatched: dict[tuple, dict] = {}
+    method_counts: dict[str, int] = {}
+    review: list[dict] = []
+    if district_col:
+        keys = long[[district_col, "state_code", "year"]].drop_duplicates()
+        resolved = {(d, sc, yr): dn.match(d, sc, int(yr), fuzzy_threshold) for d, sc, yr in keys.itertuples(index=False)}
+        matches = [resolved[k] for k in zip(long[district_col], long["state_code"], long["year"])]
+        long["district_id"] = [m.id for m in matches]
+        long["match_method"] = [m.method for m in matches]
+        long["unit_name"] = long[district_col].astype(str)
+        is_aggregate = long["unit_name"].map(lambda u: normalize_text(u) in AGGREGATE_UNIT_NAMES)
+        report["aggregate_rows_skipped"] = int(long.loc[is_aggregate, "source_row"].nunique())
+        long = long[~is_aggregate]
+        for (d_raw, sc, yr), m in resolved.items():
+            if normalize_text(d_raw) in AGGREGATE_UNIT_NAMES:
+                continue
+            method_counts[m.method] = method_counts.get(m.method, 0) + 1
+            if m.method == "unmatched":
+                unmatched.setdefault((str(d_raw), sc), {"district": str(d_raw), "state_code": sc, "years": []})["years"].append(int(yr))
+            elif m.method in {"fuzzy", "commissionerate", "reorganised"}:
+                review.append({"input": str(d_raw), "state_code": sc, "year": int(yr), "matched_id": m.id,
+                               "method": m.method, "score": round(m.score, 1), "notes": m.notes})
+    else:
+        long["district_id"] = None
+        long["match_method"] = "state_level"
+        long["unit_name"] = long["state_label"]
+    report["district_match_methods"] = method_counts
+    report["unknown_districts"] = sorted(unmatched.values(), key=lambda r: (r["state_code"] or "", r["district"]))
+    review_df = pd.DataFrame(review)
+    if len(review_df):
+        review_df = review_df.drop_duplicates(subset=["input", "state_code", "matched_id", "method"])
+    report["matches_for_review"] = review_df.to_dict("records") if len(review_df) else []
+    report["non_territorial_units"] = sorted(long.loc[long["match_method"] == "non_territorial", "unit_name"].unique().tolist())
+    if report["non_territorial_units"]:
+        report["warnings"].append(
+            f"{len(report['non_territorial_units'])} police units without district boundaries (e.g. GRP/Railways) "
+            "are kept in state totals but excluded from district maps.")
+    return long[long["match_method"] != "unmatched"]
+
+
+def import_crime_table(raw: pd.DataFrame, *, max_year: int | None = None, fuzzy_threshold: float = 88,
+                       default_year: int | None = None) -> ImportResult:
+    """`default_year` is used when the table has no year column (NCRB single-year tables such as district tables)."""
     max_year = max_year or datetime.now().year
     df, original_names = normalise_columns(raw)
+    if default_year is not None and _col({c: c for c in df.columns}, YEAR_COLS) is None:
+        df["year"] = default_year
     layout = detect_layout(list(df.columns))
     report: dict = {
         "rows_imported": int(len(raw)),
@@ -165,7 +247,7 @@ def import_crime_table(raw: pd.DataFrame, *, max_year: int | None = None, fuzzy_
         long = df[["source_row"] + id_cols + [layout["category"], layout["count"]]].rename(
             columns={layout["category"]: "raw_category", layout["count"]: "raw_count"})
         lookup = reference.category_lookup()
-        long["category_id"] = long["raw_category"].map(lambda v: lookup.get(normalize_text(v)))
+        long["category_id"] = long["raw_category"].map(lambda v: lookup.get(normalize_text(v)) or lookup.get(header_key(v)))
         unknown_cats = sorted(long.loc[long["category_id"].isna(), "raw_category"].dropna().astype(str).unique().tolist())
         is_total = long["raw_category"].map(lambda v: normalize_text(v) in {normalize_text(t) for t in reference.category_taxonomy()["total_aliases"]})
         report["total_rows_skipped"] = int(is_total.sum())
@@ -176,12 +258,7 @@ def import_crime_table(raw: pd.DataFrame, *, max_year: int | None = None, fuzzy_
         report["unmapped_categories"] = unknown_cats
         long = long[long["category_id"].notna()]
 
-    # --- year ---------------------------------------------------------------------------
-    long["year"] = pd.to_numeric(long[layout["year"]], errors="coerce")
-    bad_year = long["year"].isna() | (long["year"] < MIN_YEAR) | (long["year"] > max_year) | (long["year"] % 1 != 0)
-    report["invalid_year_rows"] = int(long.loc[bad_year, "source_row"].nunique())
-    long = long[~bad_year].copy()
-    long["year"] = long["year"].astype(int)
+    long = _validate_years(long, layout["year"], max_year, report)
 
     # --- counts -------------------------------------------------------------------------
     long["count"] = _to_count(long["raw_count"])
@@ -192,62 +269,7 @@ def import_crime_table(raw: pd.DataFrame, *, max_year: int | None = None, fuzzy_
     long = long[~missing_count & ~invalid_count].copy()
     long["count"] = long["count"].astype(int)
 
-    # --- states ---------------------------------------------------------------------------
-    sn = reference.state_normalizer()
-    state_raw = long[layout["state"]].astype(str)
-    state_matches = {s: sn.match(s) for s in state_raw.unique()}
-    long["state_code"] = state_raw.map(lambda s: state_matches[s].id)
-    unknown_states = sorted([s for s, m in state_matches.items() if not m.matched])
-    report["unknown_states"] = unknown_states
-    report["state_match_methods"] = pd.Series([m.method for m in state_matches.values()]).value_counts().to_dict()
-    long["state_label"] = state_raw
-    long = long[long["state_code"].notna() | False]
-    # state-level aggregate rows ("TOTAL (STATES)", "TOTAL (ALL-INDIA)") are unmatched states -> dropped above
-
-    # --- districts ------------------------------------------------------------------------
-    dn = reference.district_normalizer()
-    unmatched: dict[tuple, dict] = {}
-    method_counts: dict[str, int] = {}
-    review: list[dict] = []
-    if layout["district"]:
-        keys = long[[layout["district"], "state_code", "year"]].drop_duplicates()
-        resolved = {}
-        for d_raw, sc, yr in keys.itertuples(index=False):
-            m = dn.match(d_raw, sc, int(yr), fuzzy_threshold)
-            resolved[(d_raw, sc, yr)] = m
-        long["district_match"] = [resolved[k] for k in zip(long[layout["district"]], long["state_code"], long["year"])]
-        long["district_id"] = long["district_match"].map(lambda m: m.id)
-        long["match_method"] = long["district_match"].map(lambda m: m.method)
-        long["unit_name"] = long[layout["district"]].astype(str)
-        is_aggregate = long["unit_name"].map(lambda u: normalize_text(u) in {"total", "total district s", "zz total", "state total", "total districts"})
-        report["aggregate_rows_skipped"] = int(long.loc[is_aggregate, "source_row"].nunique())
-        long = long[~is_aggregate]
-        for (d_raw, sc, yr), m in resolved.items():
-            if normalize_text(d_raw) in {"total", "total district s", "zz total", "state total", "total districts"}:
-                continue
-            method_counts[m.method] = method_counts.get(m.method, 0) + 1
-            if m.method == "unmatched":
-                unmatched.setdefault((str(d_raw), sc), {"district": str(d_raw), "state_code": sc, "years": []})["years"].append(int(yr))
-            elif m.method in {"fuzzy", "commissionerate", "reorganised"}:
-                review.append({"input": str(d_raw), "state_code": sc, "year": int(yr), "matched_id": m.id,
-                               "method": m.method, "score": round(m.score, 1), "notes": m.notes})
-        long = long.drop(columns=["district_match"])
-    else:
-        long["district_id"] = None
-        long["match_method"] = "state_level"
-        long["unit_name"] = long["state_label"]
-    report["district_match_methods"] = method_counts
-    report["unknown_districts"] = sorted(unmatched.values(), key=lambda r: (r["state_code"] or "", r["district"]))
-    review_df = pd.DataFrame(review)
-    if len(review_df):
-        review_df = review_df.drop_duplicates(subset=["input", "state_code", "matched_id", "method"])
-    report["matches_for_review"] = review_df.to_dict("records") if len(review_df) else []
-    report["non_territorial_units"] = sorted(long.loc[long["match_method"] == "non_territorial", "unit_name"].unique().tolist())
-    if report["non_territorial_units"]:
-        report["warnings"].append(
-            f"{len(report['non_territorial_units'])} police units without district boundaries (e.g. GRP/Railways) "
-            "are kept in state totals but excluded from district maps.")
-    long = long[long["match_method"] != "unmatched"]
+    long = _resolve_geography(long, layout["state"], layout["district"], fuzzy_threshold, report)
 
     # --- duplicates -------------------------------------------------------------------------
     key = ["state_code", "unit_name", "year", "category_id"]
@@ -299,6 +321,15 @@ def _coverage(records: pd.DataFrame) -> dict:
     }
 
 
+def _justice_coverage(justice: pd.DataFrame | None) -> dict | None:
+    if justice is None or justice.empty:
+        return None
+    return {"records": int(len(justice)), "years": sorted(justice["year"].unique().astype(int).tolist()),
+            "states_covered": int(justice["state_code"].nunique()),
+            "districts_covered": int(justice["district_id"].dropna().nunique()),
+            "measures": sorted(justice["measure"].unique().tolist())}
+
+
 def import_population_table(raw: pd.DataFrame, max_year: int | None = None) -> tuple[pd.DataFrame, dict]:
     df, _ = normalise_columns(raw)
     layout = detect_layout(list(df.columns))
@@ -325,6 +356,7 @@ def import_population_table(raw: pd.DataFrame, max_year: int | None = None) -> t
 def write_dataset(dataset_dir: Path, meta: DatasetMeta, result: ImportResult, *, source_files: list[str],
                   population: pd.DataFrame | None = None, context_features: pd.DataFrame | None = None,
                   monthly: pd.DataFrame | None = None, points: pd.DataFrame | None = None,
+                  justice: pd.DataFrame | None = None, justice_reports: list[dict] | None = None,
                   extra_report: dict | None = None) -> Path:
     dataset_dir = Path(dataset_dir)
     dataset_dir.mkdir(parents=True, exist_ok=True)
@@ -332,14 +364,18 @@ def write_dataset(dataset_dir: Path, meta: DatasetMeta, result: ImportResult, *,
     pop = population if population is not None else result.population
     files = ["crime_records.csv.gz"]
     for frame, name in [(pop, "population.csv.gz"), (context_features, "context_features.csv.gz"),
-                        (monthly, "monthly_records.csv.gz"), (points, "points.csv.gz")]:
+                        (monthly, "monthly_records.csv.gz"), (points, "points.csv.gz"), (justice, "justice_outcomes.csv.gz")]:
         if frame is not None and len(frame):
             frame.to_csv(dataset_dir / name, index=False)
             files.append(name)
     report = {**result.report, **(extra_report or {})}
+    report.setdefault("warnings", [])
+    if justice_reports:
+        report["justice_import"] = justice_reports
     report["population_available"] = pop is not None and len(pop) > 0
     if not report["population_available"]:
-        report["warnings"].append("⚠ Population denominator unavailable. Rate calculation disabled.")
+        if not result.records.empty:
+            report["warnings"].append("⚠ Population denominator unavailable. Rate calculation disabled.")
     else:
         covered = set(pop["district_id"].unique())
         districts = set(result.records["district_id"].dropna().unique())
@@ -363,6 +399,7 @@ def write_dataset(dataset_dir: Path, meta: DatasetMeta, result: ImportResult, *,
         "source_files": source_files,
         "files": files,
         "coverage": _coverage(result.records),
+        "justice_coverage": _justice_coverage(justice),
     }
     (dataset_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, default=_json_default))
     log.info("dataset %s written to %s (%d records)", meta.dataset_id, dataset_dir, len(result.records))
