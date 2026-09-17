@@ -1,5 +1,5 @@
 import {
-  Activity, BarChart3, BookOpen, BrainCircuit, CalendarClock, Database, FileSearch, Flame, GitCompareArrows, Info, LayoutDashboard,
+  Activity, BarChart3, Gavel, BookOpen, BrainCircuit, CalendarClock, Database, FileSearch, Flame, GitCompareArrows, Info, LayoutDashboard,
   Library, Map as MapIcon, Menu, Moon, Network, ScatterChart, Sun, X,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -29,6 +29,7 @@ export const NAV: { group: string; items: { to: string; label: string; icon: typ
       { to: "/temporal", label: "Temporal Analysis", icon: CalendarClock },
       { to: "/clusters", label: "Spatial Clusters", icon: Network },
       { to: "/relationships", label: "Spatial Relationships", icon: ScatterChart },
+      { to: "/justice", label: "Arrests & Convictions", icon: Gavel },
       { to: "/ml", label: "ML Analysis", icon: BrainCircuit },
     ],
   },

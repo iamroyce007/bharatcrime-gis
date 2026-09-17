@@ -13,6 +13,7 @@ const DistrictComparison = lazy(() => import("@/pages/DistrictComparison"));
 const Clusters = lazy(() => import("@/pages/Clusters"));
 const Relationships = lazy(() => import("@/pages/Relationships"));
 const MLAnalysis = lazy(() => import("@/pages/MLAnalysis"));
+const JusticeOutcomes = lazy(() => import("@/pages/JusticeOutcomes"));
 const DataExplorer = lazy(() => import("@/pages/DataExplorer"));
 const DataSources = lazy(() => import("@/pages/DataSources"));
 const Methodology = lazy(() => import("@/pages/Methodology"));
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/clusters" element={<Clusters />} />
             <Route path="/relationships" element={<Relationships />} />
             <Route path="/ml" element={<MLAnalysis />} />
+            <Route path="/justice" element={<JusticeOutcomes />} />
             <Route path="/data" element={<DataExplorer />} />
             <Route path="/sources" element={<DataSources />} />
             <Route path="/methodology" element={<Methodology />} />
