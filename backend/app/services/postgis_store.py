@@ -170,6 +170,13 @@ class PostGISStore(DataStore):
             return long
         return long.pivot_table(index="district_id", columns="feature", values="value").reset_index()
 
+    def justice_outcomes(self, dataset_id) -> pd.DataFrame:
+        return self._df("""SELECT state_code, district_id, unit_name, year, category_id, measure, value, match_method
+                           FROM justice_outcomes WHERE dataset_id = :ds""", {"ds": dataset_id})
+
+    def has_justice(self, dataset_id: str) -> bool:
+        return bool(self._df("SELECT EXISTS(SELECT 1 FROM justice_outcomes WHERE dataset_id = :ds) AS e", {"ds": dataset_id})["e"].iloc[0])
+
     def monthly(self, dataset_id) -> pd.DataFrame:
         return self._df("SELECT state_code, year, month, category_id, count FROM crime_records_monthly WHERE dataset_id = :ds",
                         {"ds": dataset_id})

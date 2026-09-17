@@ -122,6 +122,9 @@ class FileStore(DataStore):
     def context_features(self, dataset_id) -> pd.DataFrame:
         return self._frame(dataset_id, "context_features.csv.gz")
 
+    def justice_outcomes(self, dataset_id) -> pd.DataFrame:
+        return self._frame(dataset_id, "justice_outcomes.csv.gz", dtype={"district_id": "string", "state_code": "string"})
+
     def monthly(self, dataset_id) -> pd.DataFrame:
         return self._frame(dataset_id, "monthly_records.csv.gz")
 

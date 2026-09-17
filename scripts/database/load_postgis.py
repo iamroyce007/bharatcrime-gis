@@ -75,7 +75,8 @@ def load_dataset(engine, dataset_dir: Path) -> None:
         return pd.read_csv(p) if p.exists() else None
 
     rec = read("crime_records.csv.gz")
-    rec.assign(dataset_id=ds).to_sql("crime_records", engine, if_exists="append", index=False, chunksize=20000, method="multi")
+    if rec is not None and len(rec):
+        rec.assign(dataset_id=ds).to_sql("crime_records", engine, if_exists="append", index=False, chunksize=20000, method="multi")
     pop = read("population.csv.gz")
     if pop is not None:
         pop.assign(dataset_id=ds, source=manifest.get("provider")).to_sql("population", engine, if_exists="append", index=False, chunksize=20000, method="multi")
@@ -83,6 +84,9 @@ def load_dataset(engine, dataset_dir: Path) -> None:
     if ctx is not None:
         long = ctx.melt(id_vars=["district_id"], var_name="feature", value_name="value").dropna()
         long.assign(dataset_id=ds, source=manifest.get("provider")).to_sql("spatial_features", engine, if_exists="append", index=False, chunksize=20000, method="multi")
+    jus = read("justice_outcomes.csv.gz")
+    if jus is not None:
+        jus.assign(dataset_id=ds).to_sql("justice_outcomes", engine, if_exists="append", index=False, chunksize=20000, method="multi")
     mon = read("monthly_records.csv.gz")
     if mon is not None:
         mon.assign(dataset_id=ds).to_sql("crime_records_monthly", engine, if_exists="append", index=False, chunksize=20000, method="multi")
@@ -94,7 +98,7 @@ def load_dataset(engine, dataset_dir: Path) -> None:
         g.to_postgis("crime_points", engine, if_exists="append", index=False, chunksize=20000)
     with engine.begin() as conn:
         conn.execute(text("ANALYZE crime_records; ANALYZE crime_points;"))
-    print(f"dataset {ds} ({manifest['kind']}): {len(rec):,} records")
+    print(f"dataset {ds} ({manifest['kind']}): {0 if rec is None else len(rec):,} crime records, {0 if jus is None else len(jus):,} justice values")
 
 
 def main() -> None:

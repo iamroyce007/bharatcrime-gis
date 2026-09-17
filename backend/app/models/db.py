@@ -98,6 +98,26 @@ class CrimeRecord(Base):
     )
 
 
+class JusticeOutcome(Base):
+    """NCRB criminal-justice outcome counts (tables 17A/18A/19A) and published rates used for validation.
+    `category_id` is '__total__' for all-IPC totals. Aggregate units only."""
+    __tablename__ = "justice_outcomes"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    dataset_id: Mapped[str] = mapped_column(ForeignKey("datasets.dataset_id", ondelete="CASCADE"))
+    state_code: Mapped[str] = mapped_column(ForeignKey("states.code"))
+    district_id: Mapped[str | None] = mapped_column(ForeignKey("districts.id"))
+    unit_name: Mapped[str] = mapped_column(String(128))
+    year: Mapped[int] = mapped_column(SmallInteger)
+    category_id: Mapped[str] = mapped_column(String(64))
+    measure: Mapped[str] = mapped_column(String(64))
+    value: Mapped[float] = mapped_column(Float)
+    match_method: Mapped[str] = mapped_column(String(24))
+    __table_args__ = (
+        UniqueConstraint("dataset_id", "state_code", "unit_name", "year", "category_id", "measure", name="uq_justice_unit"),
+        Index("ix_justice_ds_measure_year", "dataset_id", "measure", "year"),
+    )
+
+
 class MonthlyRecord(Base):
     __tablename__ = "crime_records_monthly"
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

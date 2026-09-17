@@ -41,9 +41,10 @@ class DataStore(ABC):
         ds = self.datasets()
         if preferred and any(d["dataset_id"] == preferred for d in ds):
             return preferred
-        # official data first, then uploads, demo last
+        # datasets with crime records first (justice-only datasets cannot drive the crime maps),
+        # then official data, uploads, demo last
         order = {"official": 0, "uploaded": 1, "demo": 2}
-        ds = sorted(ds, key=lambda d: (order.get(d["kind"], 3), d["dataset_id"]))
+        ds = sorted(ds, key=lambda d: (not (d.get("coverage") or {}).get("records_accepted"), order.get(d["kind"], 3), d["dataset_id"]))
         return ds[0]["dataset_id"] if ds else None
 
     @abstractmethod
@@ -88,6 +89,13 @@ class DataStore(ABC):
     def points(self, dataset_id: str, *, bbox: tuple[float, float, float, float] | None = None,
                years: Iterable[int] | None = None, categories: Iterable[str] | None = None,
                district_ids: Iterable[str] | None = None) -> pd.DataFrame: ...
+
+    @abstractmethod
+    def justice_outcomes(self, dataset_id: str) -> pd.DataFrame:
+        """[state_code, district_id, unit_name, year, category_id, measure, value, match_method] (counts + published rates)."""
+
+    def has_justice(self, dataset_id: str) -> bool:
+        return "justice_outcomes.csv.gz" in self.dataset(dataset_id).get("files", [])
 
     def has_points(self, dataset_id: str) -> bool:
         return "points.csv.gz" in self.dataset(dataset_id).get("files", [])
