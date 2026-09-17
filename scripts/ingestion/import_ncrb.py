@@ -22,6 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
+import pandas as pd  # noqa: E402
+
 from app.gis.normalization import slugify  # noqa: E402
 from app.services.importer import DatasetMeta, import_crime_table, import_population_table, read_table, write_dataset  # noqa: E402
 
@@ -66,10 +68,16 @@ def main() -> int:
     p.add_argument("--out", type=Path, default=ROOT / "data" / "processed" / "datasets")
     p.add_argument("--to-postgis", action="store_true")
     p.add_argument("--dry-run", action="store_true", help="validate and report only")
+    p.add_argument("--year", type=int, help="year for single-year NCRB tables without a year column")
+    p.add_argument("--justice", type=Path, nargs="+", default=[],
+                   help="NCRB justice-outcome tables (17A/18A/19A) to attach to this dataset")
     args = p.parse_args()
 
+    from app.services.justice import import_justice_table, infer_year
+
     raw = read_table(args.file)
-    result = import_crime_table(raw, max_year=args.max_year, fuzzy_threshold=args.fuzzy_threshold)
+    result = import_crime_table(raw, max_year=args.max_year, fuzzy_threshold=args.fuzzy_threshold,
+                                default_year=args.year or infer_year(args.file.name))
     print_report(result.report)
     if result.report.get("errors") and result.records.empty:
         return 2
@@ -81,10 +89,17 @@ def main() -> int:
         population, pop_report = import_population_table(read_table(args.population))
         extra["population_import"] = pop_report
         print(f"  population rows accepted: {len(population)}  ({pop_report})")
+    justice_frames, justice_reports = [], []
+    for jf in args.justice:
+        jr = import_justice_table(read_table(jf), year=args.year, source_name=jf.name)
+        justice_reports.append(jr.report)
+        print(f"  justice table {jf.name}: stage={jr.report.get('stage')} records={jr.report.get('records_accepted', 0)} "
+              f"warnings={jr.report['warnings'] + jr.report['errors']}")
+        if not jr.records.empty:
+            justice_frames.append(jr.records)
+    justice = pd.concat(justice_frames, ignore_index=True) if justice_frames else None
     features = None
     if args.features:
-        import pandas as pd
-
         features = pd.read_csv(args.features)
 
     dataset_id = args.dataset_id or slugify(args.file.stem).replace("-", "_")
@@ -93,7 +108,7 @@ def main() -> int:
                        limitations=["Reported/recorded crime only; subject to under-reporting and recording practices.",
                                     "NCRB counts follow the 'principal offence rule': one FIR is counted under its most heinous offence."])
     out = write_dataset(args.out / dataset_id, meta, result, source_files=[str(args.file)], population=population,
-                        context_features=features, extra_report=extra)
+                        context_features=features, justice=justice, justice_reports=justice_reports, extra_report=extra)
     print(f"\nwrote {out}")
 
 
