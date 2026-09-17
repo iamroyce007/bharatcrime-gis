@@ -1,0 +1,6 @@
+.venv
+**/node_modules
+frontend/dist
+data/raw/boundaries
+.git
+**/__pycache__
