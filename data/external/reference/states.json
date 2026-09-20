@@ -1,52 +1,364 @@
 {
   "_about": "Canonical State/UT registry. Codes follow ISO 3166-2:IN (current). 'aliases' covers historical names and spellings seen in NCRB / data.gov.in tables. 'splits' records boundary reorganisations so historical records can be flagged.",
   "states": [
-    {"code": "AN", "name": "Andaman and Nicobar Islands", "type": "UT", "aliases": ["A & N Islands", "A&N Islands", "Andaman & Nicobar Islands", "Andaman and Nicobar", "A and N Islands"]},
-    {"code": "AP", "name": "Andhra Pradesh", "type": "State", "aliases": ["Andhra"]},
-    {"code": "AR", "name": "Arunachal Pradesh", "type": "State", "aliases": []},
-    {"code": "AS", "name": "Assam", "type": "State", "aliases": []},
-    {"code": "BR", "name": "Bihar", "type": "State", "aliases": []},
-    {"code": "CH", "name": "Chandigarh", "type": "UT", "aliases": []},
-    {"code": "CG", "name": "Chhattisgarh", "type": "State", "aliases": ["Chattisgarh", "Chhatisgarh"]},
-    {"code": "DH", "name": "Dadra and Nagar Haveli and Daman and Diu", "type": "UT", "aliases": ["D & N Haveli", "D&N Haveli", "Dadra & Nagar Haveli", "Dadra and Nagar Haveli", "Daman & Diu", "Daman and Diu", "DNH and DD", "Dadra & Nagar Haveli and Daman & Diu", "Daman Diu", "Dadra and Nagar Haveli and Daman and Diu", "D&N Haveli and Daman & Diu", "DNH & DD"]},
-    {"code": "DL", "name": "Delhi", "type": "UT", "aliases": ["Delhi UT", "NCT of Delhi", "Delhi (UT)", "National Capital Territory of Delhi"]},
-    {"code": "GA", "name": "Goa", "type": "State", "aliases": []},
-    {"code": "GJ", "name": "Gujarat", "type": "State", "aliases": []},
-    {"code": "HR", "name": "Haryana", "type": "State", "aliases": []},
-    {"code": "HP", "name": "Himachal Pradesh", "type": "State", "aliases": []},
-    {"code": "JK", "name": "Jammu and Kashmir", "type": "UT", "aliases": ["Jammu & Kashmir", "J & K", "J&K", "Jammu & Kashmir (UT)", "Jammu and Kashmir (UT)"]},
-    {"code": "JH", "name": "Jharkhand", "type": "State", "aliases": []},
-    {"code": "KA", "name": "Karnataka", "type": "State", "aliases": []},
-    {"code": "KL", "name": "Kerala", "type": "State", "aliases": []},
-    {"code": "LA", "name": "Ladakh", "type": "UT", "aliases": []},
-    {"code": "LD", "name": "Lakshadweep", "type": "UT", "aliases": []},
-    {"code": "MP", "name": "Madhya Pradesh", "type": "State", "aliases": []},
-    {"code": "MH", "name": "Maharashtra", "type": "State", "aliases": []},
-    {"code": "MN", "name": "Manipur", "type": "State", "aliases": []},
-    {"code": "ML", "name": "Meghalaya", "type": "State", "aliases": []},
-    {"code": "MZ", "name": "Mizoram", "type": "State", "aliases": []},
-    {"code": "NL", "name": "Nagaland", "type": "State", "aliases": []},
-    {"code": "OD", "name": "Odisha", "type": "State", "aliases": ["Orissa"]},
-    {"code": "PY", "name": "Puducherry", "type": "UT", "aliases": ["Pondicherry"]},
-    {"code": "PB", "name": "Punjab", "type": "State", "aliases": []},
-    {"code": "RJ", "name": "Rajasthan", "type": "State", "aliases": []},
-    {"code": "SK", "name": "Sikkim", "type": "State", "aliases": []},
-    {"code": "TN", "name": "Tamil Nadu", "type": "State", "aliases": ["Tamilnadu"]},
-    {"code": "TG", "name": "Telangana", "type": "State", "aliases": ["Telengana"]},
-    {"code": "TR", "name": "Tripura", "type": "State", "aliases": []},
-    {"code": "UP", "name": "Uttar Pradesh", "type": "State", "aliases": []},
-    {"code": "UK", "name": "Uttarakhand", "type": "State", "aliases": ["Uttaranchal"]},
-    {"code": "WB", "name": "West Bengal", "type": "State", "aliases": []}
+    {
+      "code": "AN",
+      "name": "Andaman and Nicobar Islands",
+      "type": "UT",
+      "aliases": [
+        "A & N Islands",
+        "A&N Islands",
+        "Andaman & Nicobar Islands",
+        "Andaman and Nicobar",
+        "A and N Islands"
+      ]
+    },
+    {
+      "code": "AP",
+      "name": "Andhra Pradesh",
+      "type": "State",
+      "aliases": [
+        "Andhra"
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Arunachal Pradesh",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "AS",
+      "name": "Assam",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "BR",
+      "name": "Bihar",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "CH",
+      "name": "Chandigarh",
+      "type": "UT",
+      "aliases": []
+    },
+    {
+      "code": "CG",
+      "name": "Chhattisgarh",
+      "type": "State",
+      "aliases": [
+        "Chattisgarh",
+        "Chhatisgarh"
+      ]
+    },
+    {
+      "code": "DH",
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "UT",
+      "aliases": [
+        "D & N Haveli",
+        "D&N Haveli",
+        "Dadra & Nagar Haveli",
+        "Dadra and Nagar Haveli",
+        "Daman & Diu",
+        "Daman and Diu",
+        "DNH and DD",
+        "Dadra & Nagar Haveli and Daman & Diu",
+        "Daman Diu",
+        "Dadra and Nagar Haveli and Daman and Diu",
+        "D&N Haveli and Daman & Diu",
+        "DNH & DD"
+      ]
+    },
+    {
+      "code": "DL",
+      "name": "Delhi",
+      "type": "UT",
+      "aliases": [
+        "Delhi UT",
+        "NCT of Delhi",
+        "Delhi (UT)",
+        "National Capital Territory of Delhi"
+      ]
+    },
+    {
+      "code": "GA",
+      "name": "Goa",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "GJ",
+      "name": "Gujarat",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "HR",
+      "name": "Haryana",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "HP",
+      "name": "Himachal Pradesh",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "JK",
+      "name": "Jammu and Kashmir",
+      "type": "UT",
+      "aliases": [
+        "Jammu & Kashmir",
+        "J & K",
+        "J&K",
+        "Jammu & Kashmir (UT)",
+        "Jammu and Kashmir (UT)"
+      ]
+    },
+    {
+      "code": "JH",
+      "name": "Jharkhand",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "KA",
+      "name": "Karnataka",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "KL",
+      "name": "Kerala",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "LA",
+      "name": "Ladakh",
+      "type": "UT",
+      "aliases": []
+    },
+    {
+      "code": "LD",
+      "name": "Lakshadweep",
+      "type": "UT",
+      "aliases": []
+    },
+    {
+      "code": "MP",
+      "name": "Madhya Pradesh",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "MH",
+      "name": "Maharashtra",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "MN",
+      "name": "Manipur",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "ML",
+      "name": "Meghalaya",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "MZ",
+      "name": "Mizoram",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "NL",
+      "name": "Nagaland",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "OD",
+      "name": "Odisha",
+      "type": "State",
+      "aliases": [
+        "Orissa"
+      ]
+    },
+    {
+      "code": "PY",
+      "name": "Puducherry",
+      "type": "UT",
+      "aliases": [
+        "Pondicherry"
+      ]
+    },
+    {
+      "code": "PB",
+      "name": "Punjab",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "RJ",
+      "name": "Rajasthan",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "SK",
+      "name": "Sikkim",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "TN",
+      "name": "Tamil Nadu",
+      "type": "State",
+      "aliases": [
+        "Tamilnadu"
+      ]
+    },
+    {
+      "code": "TG",
+      "name": "Telangana",
+      "type": "State",
+      "aliases": [
+        "Telengana"
+      ]
+    },
+    {
+      "code": "TR",
+      "name": "Tripura",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "UP",
+      "name": "Uttar Pradesh",
+      "type": "State",
+      "aliases": []
+    },
+    {
+      "code": "UK",
+      "name": "Uttarakhand",
+      "type": "State",
+      "aliases": [
+        "Uttaranchal"
+      ]
+    },
+    {
+      "code": "WB",
+      "name": "West Bengal",
+      "type": "State",
+      "aliases": []
+    }
   ],
   "splits": [
-    {"parent": "MP", "child": "CG", "effective_year": 2000, "note": "Chhattisgarh formed from Madhya Pradesh (Nov 2000)."},
-    {"parent": "UP", "child": "UK", "effective_year": 2000, "note": "Uttarakhand (Uttaranchal) formed from Uttar Pradesh (Nov 2000)."},
-    {"parent": "BR", "child": "JH", "effective_year": 2000, "note": "Jharkhand formed from Bihar (Nov 2000)."},
-    {"parent": "AP", "child": "TG", "effective_year": 2014, "note": "Telangana formed from Andhra Pradesh (Jun 2014)."},
-    {"parent": "JK", "child": "LA", "effective_year": 2019, "note": "Ladakh UT formed from Jammu and Kashmir (Oct 2019)."}
+    {
+      "parent": "MP",
+      "child": "CG",
+      "effective_year": 2000,
+      "note": "Chhattisgarh formed from Madhya Pradesh (Nov 2000)."
+    },
+    {
+      "parent": "UP",
+      "child": "UK",
+      "effective_year": 2000,
+      "note": "Uttarakhand (Uttaranchal) formed from Uttar Pradesh (Nov 2000)."
+    },
+    {
+      "parent": "BR",
+      "child": "JH",
+      "effective_year": 2000,
+      "note": "Jharkhand formed from Bihar (Nov 2000)."
+    },
+    {
+      "parent": "AP",
+      "child": "TG",
+      "effective_year": 2014,
+      "note": "Telangana formed from Andhra Pradesh (Jun 2014)."
+    },
+    {
+      "parent": "JK",
+      "child": "LA",
+      "effective_year": 2019,
+      "note": "Ladakh UT formed from Jammu and Kashmir (Oct 2019)."
+    }
   ],
   "non_territorial_units": {
-    "_about": "NCRB district tables include police units that have no revenue-district boundary. They are kept in state totals but excluded from district maps.",
-    "patterns": ["grp", "g r p", "railway", "railways", "crime branch", "cid", "c i d", "stf", "eow", "economic offences", "cyber cell", "cyber crime ps", "anti corruption", "vigilance", "traffic ps", "special cell", "igi airport", "metro rail", "rly", "coastal security", "total", "total district s", "zz total", "state total"]
+    "_about": "NCRB district tables include police units that have no revenue-district boundary — railway police, crime and cyber wings, task forces, training and records bureaus. They are kept in State/UT totals but excluded from district maps. Patterns match the whole name or a whole word inside it, so a qualifier that merely narrows a real district ('Jaipur Crime') is left to the police-unit rule.",
+    "patterns": [
+      "anti corruption",
+      "anti narcotic task force",
+      "anti terrorist squad",
+      "ats",
+      "ats and sog",
+      "bieo",
+      "bureau of investigation",
+      "c i d",
+      "cice",
+      "cid",
+      "coastal security",
+      "crime and eou",
+      "crime branch",
+      "cyber",
+      "cyber cell",
+      "cyber crime cell",
+      "cyber crime jammu",
+      "cyber crime kashmir",
+      "cyber crime ps",
+      "cyber crime wing",
+      "cyber security",
+      "dcp",
+      "economic offences",
+      "eou",
+      "eow",
+      "g r p",
+      "grp",
+      "grp railways",
+      "igi airport",
+      "intelligence wing",
+      "irrigation and power",
+      "krailways",
+      "metro rail",
+      "narcotic",
+      "narcotics",
+      "nri wing",
+      "other units",
+      "railway",
+      "railways",
+      "range",
+      "rly",
+      "rpo",
+      "scrb",
+      "sog",
+      "sou",
+      "special cell",
+      "special crime wing",
+      "special task force",
+      "spl branch",
+      "spl cell",
+      "spl narcotic",
+      "spuwac",
+      "srp",
+      "ssb",
+      "state total",
+      "stf",
+      "total",
+      "total district s",
+      "traffic ps",
+      "vigilance",
+      "zz total"
+    ]
   }
 }

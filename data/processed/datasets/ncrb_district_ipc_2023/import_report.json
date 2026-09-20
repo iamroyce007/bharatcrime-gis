@@ -1,0 +1,1647 @@
+{
+  "rows_imported": 18221,
+  "detected_layout": "long",
+  "detected_columns": {
+    "state": "State/UT",
+    "district": "District",
+    "year": "Year",
+    "category": "Category",
+    "count": "Count",
+    "population": null
+  },
+  "category_columns": {},
+  "total_columns": [],
+  "unmapped_columns": [],
+  "warnings": [
+    "90 police units without district boundaries (e.g. GRP/Railways) are kept in state totals but excluded from district maps.",
+    "2888 records map several reporting units onto the same district-year-category (e.g. commissionerate + rural police district); they are summed at district level.",
+    "\u26a0 Population denominator missing for 91 districts \u2014 rates not shown for them."
+  ],
+  "errors": [],
+  "total_rows_skipped": 0,
+  "unmapped_categories": [],
+  "invalid_year_rows": 0,
+  "missing_count_values": 0,
+  "invalid_count_values": 0,
+  "aggregate_state_rows_skipped": 0,
+  "unknown_states": [],
+  "state_match_methods": {
+    "exact": 34,
+    "alias": 2
+  },
+  "aggregate_rows_skipped": 0,
+  "district_match_methods": {
+    "unmatched": 45,
+    "alias": 146,
+    "exact": 503,
+    "non_territorial": 105,
+    "police_unit": 66,
+    "fuzzy": 58,
+    "commissionerate": 36
+  },
+  "unknown_districts": [
+    {
+      "district": "Alluri Sitharama Raju",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Anakapalli",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Annamayya",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Bapatla",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Dr BR Ambedkar Konaseema",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Eluru",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Kakinada",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "NTR",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Nandyal",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Palnadu",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Parvathipuram Manyam",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Sri Sathya Sai",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Tirupati",
+      "state_code": "AP",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Bajali",
+      "state_code": "AS",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Karbi Anglong",
+      "state_code": "AS",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Tamulpur",
+      "state_code": "AS",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Khairagarh - Chhuikhadan-Gandai",
+      "state_code": "CG",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Manendragarh-Chirmiri-Bharatpur",
+      "state_code": "CG",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Mohla-Manpur-Ambagarh Chouki",
+      "state_code": "CG",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Sakti",
+      "state_code": "CG",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Sarangarh-Bilaigarh",
+      "state_code": "CG",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Metro",
+      "state_code": "DL",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Mira Bhayandar Vasai Virar Commr",
+      "state_code": "MH",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Khasi Hills Eastern West",
+      "state_code": "ML",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Crime",
+      "state_code": "NL",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Noklak",
+      "state_code": "NL",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Shamator",
+      "state_code": "NL",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Tseminyu",
+      "state_code": "NL",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Anupgarh",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Balotra",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Beawar",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Bhiwadi",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Deeg",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Didwana-Kuchaman",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Dudu",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Kekri",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Khairtal-Tijara",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Kotputli-Behror",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Neem Ka Thana",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Phalodi",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Salumbar",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Sanchore",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Shahpura",
+      "state_code": "RJ",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Pakyong (East)",
+      "state_code": "SK",
+      "years": [
+        2023
+      ]
+    },
+    {
+      "district": "Soreng (West)",
+      "state_code": "SK",
+      "years": [
+        2023
+      ]
+    }
+  ],
+  "matches_for_review": [
+    {
+      "input": "Kra Dadi",
+      "state_code": "AR",
+      "year": 2023,
+      "matched_id": "AR-kra-daadi",
+      "method": "fuzzy",
+      "score": 94.1,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Shiyomi",
+      "state_code": "AR",
+      "year": 2023,
+      "matched_id": "AR-shi-yomi",
+      "method": "fuzzy",
+      "score": 93.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Kaimur(Bhabhua)",
+      "state_code": "BR",
+      "year": 2023,
+      "matched_id": "BR-kaimur-bhabua",
+      "method": "fuzzy",
+      "score": 96.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Nawadah",
+      "state_code": "BR",
+      "year": 2023,
+      "matched_id": "BR-nawada",
+      "method": "fuzzy",
+      "score": 92.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Balodbazar",
+      "state_code": "CG",
+      "year": 2023,
+      "matched_id": "CG-baloda-bazar",
+      "method": "fuzzy",
+      "score": 90.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Gariyaband",
+      "state_code": "CG",
+      "year": 2023,
+      "matched_id": "CG-gariaband",
+      "method": "fuzzy",
+      "score": 94.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Gaurela-Pendra-Marwari",
+      "state_code": "CG",
+      "year": 2023,
+      "matched_id": "CG-gaurella-pendra-marwahi",
+      "method": "fuzzy",
+      "score": 93.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Banaskantha",
+      "state_code": "GJ",
+      "year": 2023,
+      "matched_id": "GJ-banas-kantha",
+      "method": "fuzzy",
+      "score": 95.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Panchmahal",
+      "state_code": "GJ",
+      "year": 2023,
+      "matched_id": "GJ-panch-mahals",
+      "method": "fuzzy",
+      "score": 90.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Sabarkantha",
+      "state_code": "GJ",
+      "year": 2023,
+      "matched_id": "GJ-sabar-kantha",
+      "method": "fuzzy",
+      "score": 95.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Hissar",
+      "state_code": "HR",
+      "year": 2023,
+      "matched_id": "HR-hisar",
+      "method": "fuzzy",
+      "score": 90.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Mahendergarh",
+      "state_code": "HR",
+      "year": 2023,
+      "matched_id": "HR-mahendragarh",
+      "method": "fuzzy",
+      "score": 91.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Lahaul & Spiti",
+      "state_code": "HP",
+      "year": 2023,
+      "matched_id": "HP-lahul-and-spiti",
+      "method": "fuzzy",
+      "score": 96.8,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Lohardagga",
+      "state_code": "JH",
+      "year": 2023,
+      "matched_id": "JH-lohardaga",
+      "method": "fuzzy",
+      "score": 94.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Sahebganj",
+      "state_code": "JH",
+      "year": 2023,
+      "matched_id": "JH-sahibganj",
+      "method": "fuzzy",
+      "score": 88.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Chamarajnagar",
+      "state_code": "KA",
+      "year": 2023,
+      "matched_id": "KA-chamarajanagar",
+      "method": "fuzzy",
+      "score": 96.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Yadgiri",
+      "state_code": "KA",
+      "year": 2023,
+      "matched_id": "KA-yadgir",
+      "method": "fuzzy",
+      "score": 92.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Alapuzha",
+      "state_code": "KL",
+      "year": 2023,
+      "matched_id": "KL-alappuzha",
+      "method": "fuzzy",
+      "score": 94.1,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Ernakulam Commr",
+      "state_code": "KL",
+      "year": 2023,
+      "matched_id": "KL-ernakulam",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Kasargod",
+      "state_code": "KL",
+      "year": 2023,
+      "matched_id": "KL-kasaragod",
+      "method": "fuzzy",
+      "score": 94.1,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Kollam Commr",
+      "state_code": "KL",
+      "year": 2023,
+      "matched_id": "KL-kollam",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Kozhikode Commr",
+      "state_code": "KL",
+      "year": 2023,
+      "matched_id": "KL-kozhikode",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Thrissur Commr",
+      "state_code": "KL",
+      "year": 2023,
+      "matched_id": "KL-thrissur",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Trivandrum Commr",
+      "state_code": "KL",
+      "year": 2023,
+      "matched_id": "KL-thiruvananthapuram",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Historical name",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Wayanadu",
+      "state_code": "KL",
+      "year": 2023,
+      "matched_id": "KL-wayanad",
+      "method": "fuzzy",
+      "score": 93.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Ashok Nagar",
+      "state_code": "MP",
+      "year": 2023,
+      "matched_id": "MP-ashoknagar",
+      "method": "fuzzy",
+      "score": 95.2,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Bhopal Commissionarate",
+      "state_code": "MP",
+      "year": 2023,
+      "matched_id": "MP-bhopal",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Indore Commissionarate",
+      "state_code": "MP",
+      "year": 2023,
+      "matched_id": "MP-indore",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Amravati Commr",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-amravati",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Chhatrapati Sambhajinagar Commr",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-aurangabad",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Renamed 2023 (Aurangabad -> Chhatrapati Sambhajinagar)",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Buldhana",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-buldana",
+      "method": "fuzzy",
+      "score": 93.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Gondia",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-gondiya",
+      "method": "fuzzy",
+      "score": 92.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Mumbai Commr",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-mumbai",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Nagpur Commr",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-nagpur",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Nasik Commr",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-nashik",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "spelling or official rename",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Pune Commr",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-pune",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Solapur Commr",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-solapur",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Thane Commr",
+      "state_code": "MH",
+      "year": 2023,
+      "matched_id": "MH-thane",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Ri-Bhoi",
+      "state_code": "ML",
+      "year": 2023,
+      "matched_id": "ML-ribhoi",
+      "method": "fuzzy",
+      "score": 92.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Angul",
+      "state_code": "OD",
+      "year": 2023,
+      "matched_id": "OD-anugul",
+      "method": "fuzzy",
+      "score": 90.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Baragarh",
+      "state_code": "OD",
+      "year": 2023,
+      "matched_id": "OD-bargarh",
+      "method": "fuzzy",
+      "score": 93.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Jagatsinghpur",
+      "state_code": "OD",
+      "year": 2023,
+      "matched_id": "OD-jagatsinghapur",
+      "method": "fuzzy",
+      "score": 96.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Jajpur",
+      "state_code": "OD",
+      "year": 2023,
+      "matched_id": "OD-jajapur",
+      "method": "fuzzy",
+      "score": 92.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Nabarangpur",
+      "state_code": "OD",
+      "year": 2023,
+      "matched_id": "OD-nabarangapur",
+      "method": "fuzzy",
+      "score": 95.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "CP Amritsar",
+      "state_code": "PB",
+      "year": 2023,
+      "matched_id": "PB-amritsar",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "CP Jalandhar",
+      "state_code": "PB",
+      "year": 2023,
+      "matched_id": "PB-jalandhar",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "CP Ludhiana",
+      "state_code": "PB",
+      "year": 2023,
+      "matched_id": "PB-ludhiana",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Jalore",
+      "state_code": "RJ",
+      "year": 2023,
+      "matched_id": "RJ-jalor",
+      "method": "fuzzy",
+      "score": 90.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Jhunjhunu",
+      "state_code": "RJ",
+      "year": 2023,
+      "matched_id": "RJ-jhunjhunun",
+      "method": "fuzzy",
+      "score": 94.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Kanyakumari",
+      "state_code": "TN",
+      "year": 2023,
+      "matched_id": "TN-kanniyakumari",
+      "method": "fuzzy",
+      "score": 91.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Pudukottai",
+      "state_code": "TN",
+      "year": 2023,
+      "matched_id": "TN-pudukkottai",
+      "method": "fuzzy",
+      "score": 95.2,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Ramnathapuram",
+      "state_code": "TN",
+      "year": 2023,
+      "matched_id": "TN-ramanathapuram",
+      "method": "fuzzy",
+      "score": 96.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Sivagangai",
+      "state_code": "TN",
+      "year": 2023,
+      "matched_id": "TN-sivaganga",
+      "method": "fuzzy",
+      "score": 94.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Thiruvannamalai",
+      "state_code": "TN",
+      "year": 2023,
+      "matched_id": "TN-tiruvannamalai",
+      "method": "fuzzy",
+      "score": 96.6,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Thoothukudi",
+      "state_code": "TN",
+      "year": 2023,
+      "matched_id": "TN-thoothukkudi",
+      "method": "fuzzy",
+      "score": 95.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Villupuram",
+      "state_code": "TN",
+      "year": 2023,
+      "matched_id": "TN-viluppuram",
+      "method": "fuzzy",
+      "score": 90.0,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Chengalpattu",
+      "state_code": "TN",
+      "year": 2023,
+      "matched_id": "TN-chengalputtu",
+      "method": "fuzzy",
+      "score": 91.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Cyberabad Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-rangareddy",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Commissionerate approximated to Rangareddy; spans multiple districts",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Hyderabad Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-hydrabad",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Boundary source spells 'Hydrabad'",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Karimnagar Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-karimnagar",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Khammam Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-khammam",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Nizamabad Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-nizamabad",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Rachakonda Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-medchal",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Commissionerate approximated to Medchal; spans multiple districts",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Ramagundam Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-peddapalli",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "NCRB police district inside this revenue district",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Siddipet Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-siddipet",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Warangal Commissionerate",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-warangal-u",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Pre-2016 Warangal split into Urban/Rural",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Rajanna Siricilla",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-rajanna-sircilla",
+      "method": "fuzzy",
+      "score": 97.0,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Mulug",
+      "state_code": "TG",
+      "year": 2023,
+      "matched_id": "TG-mulugu",
+      "method": "fuzzy",
+      "score": 90.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Kowai",
+      "state_code": "TR",
+      "year": 2023,
+      "matched_id": "TR-khowai",
+      "method": "fuzzy",
+      "score": 90.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Sipahijala",
+      "state_code": "TR",
+      "year": 2023,
+      "matched_id": "TR-sipahijula",
+      "method": "fuzzy",
+      "score": 90.0,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Barabanki",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-bara-banki",
+      "method": "fuzzy",
+      "score": 94.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Bulandshahar",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-bulandshahr",
+      "method": "fuzzy",
+      "score": 95.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Gautambudh Nagar",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-gautam-buddha-nagar",
+      "method": "fuzzy",
+      "score": 91.4,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Kanpur Commissionarate",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-kanpur-nagar",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Kushi Nagar",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-kushinagar",
+      "method": "fuzzy",
+      "score": 95.2,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Lucknow Commissionarate",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-lucknow",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Maharajganj",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-mahrajganj",
+      "method": "fuzzy",
+      "score": 95.2,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Sant Kabirnagar",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-sant-kabir-nagar",
+      "method": "fuzzy",
+      "score": 96.8,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Shamli",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-samli",
+      "method": "fuzzy",
+      "score": 90.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Sidharthnagar",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-siddharthnagar",
+      "method": "fuzzy",
+      "score": 96.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Varanasi Commissionarate",
+      "state_code": "UP",
+      "year": 2023,
+      "matched_id": "UP-varanasi",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Haridwar",
+      "state_code": "UK",
+      "year": 2023,
+      "matched_id": "UK-hardwar",
+      "method": "fuzzy",
+      "score": 93.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Rudra Prayag",
+      "state_code": "UK",
+      "year": 2023,
+      "matched_id": "UK-rudraprayag",
+      "method": "fuzzy",
+      "score": 95.7,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Udhamsingh Nagar",
+      "state_code": "UK",
+      "year": 2023,
+      "matched_id": "UK-udham-singh-nagar",
+      "method": "fuzzy",
+      "score": 97.0,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Asansol-Durgapur PC",
+      "state_code": "WB",
+      "year": 2023,
+      "matched_id": "WB-paschim-barddhaman",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "NCRB police district inside this revenue district",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Barrackpur PC",
+      "state_code": "WB",
+      "year": 2023,
+      "matched_id": "WB-north-twenty-four-parganas",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "NCRB police district inside this revenue district",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Bidhannagar PC",
+      "state_code": "WB",
+      "year": 2023,
+      "matched_id": "WB-north-twenty-four-parganas",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "NCRB police district inside this revenue district",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Howrah PC",
+      "state_code": "WB",
+      "year": 2023,
+      "matched_id": "WB-haora",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "Spelling variant",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Purab Medinipur",
+      "state_code": "WB",
+      "year": 2023,
+      "matched_id": "WB-purba-medinipur",
+      "method": "fuzzy",
+      "score": 93.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Siliguri PC",
+      "state_code": "WB",
+      "year": 2023,
+      "matched_id": "WB-darjiling",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "NCRB police district inside this revenue district",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Chandannagar PC",
+      "state_code": "WB",
+      "year": 2023,
+      "matched_id": "WB-hugli",
+      "method": "commissionerate",
+      "score": 100.0,
+      "notes": [
+        "NCRB police district inside this revenue district",
+        "Police commissionerate approximated to its revenue district; boundaries may not coincide."
+      ]
+    },
+    {
+      "input": "Nicobar",
+      "state_code": "AN",
+      "year": 2023,
+      "matched_id": "AN-nicobars",
+      "method": "fuzzy",
+      "score": 93.3,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Bandipora",
+      "state_code": "JK",
+      "year": 2023,
+      "matched_id": "JK-bandipore",
+      "method": "fuzzy",
+      "score": 88.9,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    },
+    {
+      "input": "Baramulla",
+      "state_code": "JK",
+      "year": 2023,
+      "matched_id": "JK-baramula",
+      "method": "fuzzy",
+      "score": 94.1,
+      "notes": [
+        "fuzzy match \u2014 review"
+      ]
+    }
+  ],
+  "non_territorial_units": [
+    "ATS & SOG",
+    "Anti Narcotic Task Force Jammu",
+    "Anti Narcotic Task Force Kashmir",
+    "Anti Terrorist Squad",
+    "BIEO",
+    "Bhopal Railway",
+    "Bureau of Investigation",
+    "CICE Jammu",
+    "CICE Kashmir",
+    "CID",
+    "CID CB",
+    "CID Crime",
+    "Chhatrapati Sambhajinagar Railway",
+    "Crime Branch",
+    "Crime and EOU",
+    "Cyber",
+    "Cyber Ahmedabad Range",
+    "Cyber Bhavnagar Range",
+    "Cyber Border Range",
+    "Cyber Cell",
+    "Cyber Crime Cell",
+    "Cyber Crime Jammu",
+    "Cyber Crime Kashmir",
+    "Cyber Crime Wing",
+    "Cyber Gandhinagar Range",
+    "Cyber Junagadh Range",
+    "Cyber Panchmahal Range",
+    "Cyber Rajkot Range",
+    "Cyber Security",
+    "Cyber Surat Range",
+    "Cyber Vadodara Range",
+    "DCP BBSR",
+    "DCP CTC",
+    "Dhanbad Railway",
+    "EOW",
+    "EOW Jammu",
+    "EOW Kashmir",
+    "Economic Offences Unit",
+    "GRP",
+    "GRP Ajmer",
+    "GRP Jodhpur",
+    "GRP Raipur",
+    "Guntakal Railway",
+    "Howrah GRP",
+    "IGI Airport",
+    "Indore Railway",
+    "Intelligence Wing",
+    "Irrigation & Power",
+    "Jabalpur Railway",
+    "Jamalpur Railway",
+    "Jamshedpur Railway",
+    "KRailways",
+    "Katihar Railway",
+    "Kharagpur GRP",
+    "Mumbai Railway",
+    "Muzaffarpur Railway",
+    "NRI Wing",
+    "Nagpur Railway",
+    "Narcotic",
+    "Narcotics",
+    "Other Units",
+    "Patna Railway",
+    "Pune Railway",
+    "RAILWAY",
+    "RPO",
+    "Railway Chennai",
+    "Railway Police Secunderabad",
+    "Railway Trichy",
+    "Railways",
+    "Railways Jammu",
+    "Railways Kashmir",
+    "Railways Katra",
+    "SCRB",
+    "SOU",
+    "SPUWAC",
+    "SRP(Cuttack)",
+    "SRP(Rourkela)",
+    "SSB",
+    "STF",
+    "Sealdah GRP",
+    "Siliguri GRP",
+    "Special Crime Wing Jammu",
+    "Special Crime Wing Kashmir",
+    "Special Task Force",
+    "Spl Cell",
+    "Spl Narcotic",
+    "Vigilance",
+    "Viiayawada Railway",
+    "W Rly Ahmedabad",
+    "W Rly Vadodara"
+  ],
+  "duplicate_records": 0,
+  "records_accepted": 17366,
+  "years": [
+    2023
+  ],
+  "states_covered": 36,
+  "districts_covered": 725,
+  "categories": [
+    "arson",
+    "attempt_to_murder",
+    "auto_theft",
+    "burglary",
+    "causing_death_by_negligence",
+    "cheating_fraud",
+    "counterfeiting",
+    "criminal_breach_of_trust",
+    "cruelty_by_husband_relatives",
+    "culpable_homicide",
+    "dacoity",
+    "dowry_deaths",
+    "hurt",
+    "kidnapping_abduction",
+    "murder",
+    "other_ipc",
+    "riots",
+    "robbery",
+    "theft"
+  ],
+  "records_without_district_geometry": 1995,
+  "column_selection": {
+    "spec_columns": 18,
+    "warnings": [],
+    "errors": [],
+    "districts": 959,
+    "categories_emitted": 19,
+    "published_total": 3763102,
+    "residual_share_pct": 40.76,
+    "note": "Crimes against women, children, SCs/STs and cyber crime have their own district releases that overlap these IPC heads (cruelty by husband is also a crime against women), so they are not imported here: adding them would double count the 'all categories' total."
+  },
+  "population_note": "634 of 725 districts have a 2023 population estimate",
+  "provenance": {
+    "title": "Districtwise IPC Crimes_2023",
+    "file": "1DistrictwiseIPCCrimes20231.xlsx",
+    "url": "https://www.ncrb.gov.in/uploads/files/1DistrictwiseIPCCrimes20231.xlsx",
+    "page": "https://www.ncrb.gov.in/crime-in-india-additional-table.html?year=2023",
+    "listing": "additional",
+    "year": 2023,
+    "bytes": 709849,
+    "sha256": "b8200269fc0033e18b29e9ab10417ed0d8d9aa6c8659ef7b3babab2b97e7799a",
+    "downloaded_at": "2026-09-20T14:55:10+00:00",
+    "path": "data/raw/ncrb/2023/1DistrictwiseIPCCrimes20231.xlsx"
+  },
+  "population_available": true,
+  "districts_missing_population": [
+    "AR-kamle",
+    "AR-kra-daadi",
+    "AR-leparada",
+    "AR-longding",
+    "AR-lower-siang",
+    "AR-namsai",
+    "AR-pakke-kessang",
+    "AR-shi-yomi",
+    "AR-siang",
+    "AS-biswanath",
+    "AS-charaideo",
+    "AS-hojai",
+    "AS-karbi-anglong-west",
+    "AS-majuli",
+    "AS-south-salmara-mankachar",
+    "CG-balod",
+    "CG-baloda-bazar",
+    "CG-balrampur",
+    "CG-bemetra",
+    "CG-gariaband",
+    "CG-gaurella-pendra-marwahi",
+    "CG-kondagaon",
+    "CG-mungeli",
+    "CG-sukma",
+    "CG-surajpur",
+    "DL-shahdara",
+    "DL-south-east",
+    "GJ-aravali",
+    "GJ-batod",
+    "GJ-chhota-udaipur",
+    "GJ-devbhumi-dwarka",
+    "GJ-gir-somnath",
+    "GJ-mahisagar",
+    "GJ-morbi",
+    "MH-palghar",
+    "ML-east-jaintia-hills",
+    "ML-north-garo-hills",
+    "ML-south-west-garo-hills",
+    "ML-south-west-khasi-hills",
+    "ML-west-jaintia-hills",
+    "MN-jiribam",
+    "MN-kakching",
+    "MN-kamjong",
+    "MN-kangpokpi",
+    "MN-noney",
+    "MN-pherzawl",
+    "MN-tengnoupal",
+    "MP-agar",
+    "MP-niwari",
+    "MZ-hnahthial",
+    "MZ-khawzawl",
+    "MZ-saitual",
+    "PB-fazilka",
+    "PB-pathankot",
+    "TG-bhadradri",
+    "TG-jagtial",
+    "TG-jayashankar",
+    "TG-jogulamba",
+    "TG-kamareddy",
+    "TG-komaram-bheem",
+    "TG-mahabubabad",
+    "TG-medchal",
+    "TG-mulugu",
+    "TG-nagarkurnool",
+    "TG-narayanpet",
+    "TG-nirmal",
+    "TG-peddapalli",
+    "TG-rajanna-sircilla",
+    "TG-sangareddy",
+    "TG-siddipet",
+    "TG-suryapet",
+    "TG-vikarabad",
+    "TG-wanaparthy",
+    "TN-chengalputtu",
+    "TN-kallakurichi",
+    "TN-mayiladuthurai",
+    "TN-ranipet",
+    "TN-tenkasi",
+    "TN-tirupathur",
+    "TR-gomati",
+    "TR-khowai",
+    "TR-sipahijula",
+    "TR-unokoti",
+    "UP-amethi",
+    "UP-hapur",
+    "UP-sambhal",
+    "UP-samli",
+    "WB-alipurduar",
+    "WB-jhargram",
+    "WB-kalimpong",
+    "WB-paschim-barddhaman"
+  ]
+}

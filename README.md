@@ -194,27 +194,49 @@ The importer:
 
 Uploads through the UI (Data Explorer → Upload) use the same importer and are stored as `kind=uploaded`.
 
-### Official NCRB arrest, charge-sheeting and conviction tables
+### Official NCRB tables — no API key needed
 
-These are real government figures — no synthetic values are used for this module.
-
-1. Create a free API key at [data.gov.in](https://www.data.gov.in) (sign in → *My Account* → *API key*) and add `DATA_GOV_IN_API_KEY=...` to `.env`.
-2. Download the tables (State/UT-wise police disposal 17A.2, court disposal 18A.2, disposal of persons arrested 19A.6, editions 2017–2023):
+NCRB publishes every *Crime in India* table as `.xlsx` on its own site, so nothing here depends on a
+registered data.gov.in key. `fetch_ncrb_tables.py` scrapes the two index pages and downloads by set:
 
 ```bash
-python scripts/ingestion/fetch_ncrb_datagovin.py --list
-python scripts/ingestion/fetch_ncrb_datagovin.py
+python scripts/ingestion/fetch_ncrb_tables.py --list                  # 288 report + 95 additional tables (2023)
+python scripts/ingestion/fetch_ncrb_tables.py --set justice district  # ~3.5 MB
 ```
 
-3. Import them as one official dataset (table type detected from columns, year from the file name):
+Every file is recorded in `data/raw/ncrb/sources.json` with its published title, page, URL, byte size
+and SHA-256.
+
+**Arrests, charge-sheeting and convictions** — tables 17A.2, 18A.2 and 19A.6:
 
 ```bash
 python scripts/ingestion/import_ncrb_justice.py
 ```
 
-The import report lists unmapped columns, skipped national/State total rows, unknown States and every published rate that differs from the recomputation by more than 0.15 percentage points. You can also download the CSVs manually from the data.gov.in resource pages into `data/raw/ncrb/<year>/`, or attach tables to a crime dataset with `import_ncrb.py <crime table> --justice <tables...>`.
+Only counts are stored; every rate is recomputed and checked against NCRB's published value. For the
+2023 edition all 144 published rates reproduce exactly.
 
-### Official population reference layer
+**District-wise crime** — the district IPC release:
+
+```bash
+python scripts/ingestion/import_ncrb_district.py
+```
+
+NCRB nests ~120 IPC crime heads four levels deep with a sub-total at every level, so which column
+feeds which category is declared in `crime_categories.json` under `ncrb_district_columns`, by
+published column number plus a header fragment that must still match. "Other IPC crimes" is the
+published total minus everything mapped, which makes the categories exhaustive and mutually exclusive
+— "All categories" reproduces NCRB's own total exactly, and any double count shows up as a negative
+residual that stops the import.
+
+NCRB reports by **police** district, not revenue district, so the importer folds commissionerates and
+`X Rural` / `X City` / `X East` units into their revenue district and sums them, flips names the source
+writes back-to-front (`Kameng East` → `East Kameng`), and excludes units with no boundary at all
+(railway police, cyber ranges, task forces). For 2023 that matches 725 of 735 districts and 96.6% of
+recorded cases; the rest are districts created after the 2021 boundary vintage (Andhra Pradesh's 2022
+and Rajasthan's 2023 reorganisations), which are reported and left unmatched rather than guessed.
+
+### Official population reference layer### Official population reference layer
 
 Used for per-lakh rates and the Population & Density page. Both sources are free public downloads; neither is committed (they are large), so fetch them once:
 
@@ -318,7 +340,8 @@ Expensive analytics are TTL-cached per dataset; responses are gzip-compressed.
 |---|---|---|---|
 | Crime in India | NCRB, Ministry of Home Affairs | GoI publication | https://www.ncrb.gov.in/crime-in-india.html |
 | District-wise IPC/SLL crimes | NCRB via OGD Platform India | GODL-India | https://www.data.gov.in/ |
-| Crime in India tables 17A.2 / 18A.2 / 19A.6 (2017–2023) | NCRB via OGD Platform India | GODL-India | https://www.data.gov.in/catalog/crime-india-2023 |
+| Crime in India report tables (17A.2, 18A.2, 19A.6, …) | NCRB, Ministry of Home Affairs | GoI publication | https://www.ncrb.gov.in/crime-in-india-table-content.html |
+| Crime in India district-wise releases | NCRB, Ministry of Home Affairs | GoI publication | https://www.ncrb.gov.in/crime-in-india-additional-table.html |
 | Census 2011 PCA | Office of the Registrar General & Census Commissioner | GoI | https://censusindia.gov.in/census.website/data/census-tables |
 | Population Projections for India and States 2011–2036 | Technical Group on Population Projections, National Commission on Population / MoHFW | GoI | https://main.mohfw.gov.in/ |
 | Local Government Directory | Ministry of Panchayati Raj | GoI | https://lgdirectory.gov.in/ |

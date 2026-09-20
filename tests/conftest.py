@@ -12,8 +12,27 @@ os.environ.setdefault("BCG_ENVIRONMENT", "test")
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _only_bundled_datasets():
+    """Pin the store to the datasets that ship with the repo.
+
+    Whatever a developer has imported into data/processed/datasets must not change what the suite
+    sees — otherwise importing real NCRB data silently flips the default dataset and a dozen
+    assertions about the demo panel start failing. Tests that need their own dataset add a directory
+    of their own on top of this.
+    """
+    from app.core.config import get_settings
+
+    settings = get_settings()
+    original = type(settings).dataset_dirs
+    demo_only = property(lambda self: [self.data_dir / "demo"])
+    type(settings).dataset_dirs = demo_only
+    yield
+    type(settings).dataset_dirs = original
+
+
 @pytest.fixture(scope="session")
-def client():
+def client(_only_bundled_datasets):
     from fastapi.testclient import TestClient
 
     from app.main import app

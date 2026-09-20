@@ -1,0 +1,58 @@
+{
+  "dataset_id": "ncrb_district_ipc_2023",
+  "name": "NCRB Crime in India 2023 \u2014 district-wise IPC crimes",
+  "kind": "official",
+  "provider": "National Crime Records Bureau (NCRB), Ministry of Home Affairs",
+  "source_url": "https://www.ncrb.gov.in/crime-in-india-additional-table.html?year=2023",
+  "license": "Government of India publication",
+  "description": "Cognizable IPC crimes registered during 2023, by district, as published by NCRB. 19 categories that sum exactly to NCRB's published total.",
+  "geographic_level": "district",
+  "limitations": [
+    "Reported/recorded crime only; subject to under-reporting and differing registration practices.",
+    "NCRB counts follow the 'principal offence rule': one FIR is counted under its most heinous offence.",
+    "A single year (2023): trend, seasonality and machine-learning modules need several years.",
+    "'Other IPC crimes' is the published total minus the mapped heads, so it carries every crime head this taxonomy does not name individually.",
+    "Population denominator is the Census 2011 district count scaled by State/UT projected growth \u2014 an estimate, not an enumeration; districts created after 2011 have no denominator and show no rate.",
+    "Crimes against women, children, SCs/STs and cyber crime have their own district releases that overlap these IPC heads (cruelty by husband is also a crime against women), so they are not imported here: adding them would double count the 'all categories' total."
+  ],
+  "notice": null,
+  "imported_at": "2026-09-20T15:45:59+00:00",
+  "source_files": [
+    "/Users/anirudhramakrishnan/Downloads/GIS/bharatcrime-gis/data/raw/ncrb/2023/1DistrictwiseIPCCrimes20231.xlsx"
+  ],
+  "files": [
+    "crime_records.csv.gz",
+    "population.csv.gz"
+  ],
+  "coverage": {
+    "records_accepted": 17366,
+    "years": [
+      2023
+    ],
+    "states_covered": 36,
+    "districts_covered": 725,
+    "categories": [
+      "arson",
+      "attempt_to_murder",
+      "auto_theft",
+      "burglary",
+      "causing_death_by_negligence",
+      "cheating_fraud",
+      "counterfeiting",
+      "criminal_breach_of_trust",
+      "cruelty_by_husband_relatives",
+      "culpable_homicide",
+      "dacoity",
+      "dowry_deaths",
+      "hurt",
+      "kidnapping_abduction",
+      "murder",
+      "other_ipc",
+      "riots",
+      "robbery",
+      "theft"
+    ],
+    "records_without_district_geometry": 1995
+  },
+  "justice_coverage": null
+}

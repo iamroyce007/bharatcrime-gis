@@ -25,7 +25,8 @@ import numpy as np
 import pandas as pd
 
 STATE_COL = re.compile(r"^state\s*/?\s*ut$", re.I)
-DISTRICT_COL = re.compile(r"^state\s*/?\s*ut\s*/?\s*district$", re.I)
+# the unit column is "State/UT/District", "State/District" or plain "District" depending on the release
+DISTRICT_COL = re.compile(r"^(state\s*/?\s*(ut\s*/?\s*)?)?district$", re.I)
 SERIAL_COL = re.compile(r"^(sl|s\.?\s*no\.?|sr\.?\s*no\.?)$", re.I)
 COLNUM = re.compile(r"^\[?\d+\]?$")
 SECTION = re.compile(r"^(state|union\s*territory|ut)\s*:\s*(.+)$", re.I)
@@ -132,11 +133,75 @@ def read_district_table(grid: pd.DataFrame) -> pd.DataFrame:
 def read_ncrb_excel(path: Path | str, sheet: int | str = 0) -> pd.DataFrame:
     """Flatten an NCRB workbook, detecting which of the two layouts it uses."""
     grid = _grid(path, sheet)
-    header_text = " ".join(_text(v) for r in range(min(10, len(grid))) for v in grid.iloc[r])
-    if DISTRICT_COL.search(header_text.replace(" ", "")) or "State/UT/District" in header_text:
+    # `State: <name>` rows separating blocks of districts are what makes it a district release
+    if any(SECTION.match(_text(v)) for r in range(min(40, len(grid))) for v in grid.iloc[r]):
         return read_district_table(grid)
     return read_state_panel(grid)
 
 
 def is_ncrb_workbook(path: Path | str) -> bool:
     return str(path).lower().endswith((".xlsx", ".xlsm"))
+
+
+def select_district_categories(df: pd.DataFrame, spec: dict, year: int) -> tuple[pd.DataFrame, dict]:
+    """Pick the mapped crime-head columns out of a flattened district table -> long rows.
+
+    NCRB prints a sub-total at every level of its crime-head hierarchy, so the columns are chosen by
+    published column number from `spec` rather than by matching names, and each one's header must still
+    contain the fragment recorded with it. The category left over ('other_ipc') is the published total
+    minus everything mapped: if that residual is ever negative the selection overlaps and the caller
+    is told, instead of the double count reaching the dataset.
+    """
+    report: dict = {"spec_columns": len(spec["categories"]), "warnings": [], "errors": []}
+    units = [c for c in spec["unit_columns"] if c in df.columns]
+    if len(units) < 2:
+        report["errors"].append(f"unit columns {spec['unit_columns']} not found")
+        return pd.DataFrame(), report
+    value_cols = [c for c in df.columns if c not in units]
+
+    def pick(col_no: int, expect: str, what: str) -> str | None:
+        # column 1 is the serial number and column 2 the unit, so the value columns start at 3
+        idx = col_no - 1 - len(units)
+        if not 0 <= idx < len(value_cols):
+            report["errors"].append(f"{what}: column {col_no} is outside this sheet ({len(value_cols)} value columns)")
+            return None
+        name = value_cols[idx]
+        if expect.lower() not in name.lower():
+            report["errors"].append(f"{what}: column {col_no} is {name!r}, expected it to contain {expect!r} — "
+                                    "the table layout has changed, mapping aborted")
+            return None
+        return name
+
+    total_col = pick(spec["total"]["col"], spec["total"]["expect"], "total")
+    chosen = {cat: pick(c["col"], c["expect"], cat) for cat, c in spec["categories"].items()}
+    if report["errors"] or total_col is None:
+        return pd.DataFrame(), report
+
+    numeric = df[[*units, total_col, *chosen.values()]].copy()
+    for c in numeric.columns[len(units):]:
+        numeric[c] = pd.to_numeric(numeric[c].astype(str).str.replace(",", "", regex=False), errors="coerce")
+
+    mapped_sum = numeric[list(chosen.values())].sum(axis=1)
+    residual = numeric[total_col] - mapped_sum
+    negative = int((residual < 0).sum())
+    if negative:
+        worst = numeric.loc[residual.idxmin(), units].tolist()
+        report["errors"].append(
+            f"mapped crime heads exceed the published total in {negative} districts (worst: {worst}) — "
+            "the column selection double counts; fix ncrb_district_columns before importing")
+        return pd.DataFrame(), report
+
+    long = numeric.melt(id_vars=units, value_vars=list(chosen.values()), var_name="column", value_name="Count")
+    long["Category"] = long["column"].map({v: k.replace("_", " ") for k, v in chosen.items()})
+    leftover = numeric[units].assign(Count=residual, Category=spec["residual_category"].replace("_", " "))
+    out = pd.concat([long.drop(columns="column"), leftover], ignore_index=True)
+    out["Year"] = year
+    out = out.rename(columns={units[1]: "District"})
+    out = out[out["Count"].notna()]
+
+    report["districts"] = int(df.shape[0])
+    report["categories_emitted"] = int(out["Category"].nunique())
+    report["published_total"] = int(numeric[total_col].sum())
+    report["residual_share_pct"] = round(float(residual.sum() / numeric[total_col].sum() * 100), 2)
+    report["note"] = spec.get("excluded_note")
+    return out[["State/UT", "District", "Year", "Category", "Count"]], report

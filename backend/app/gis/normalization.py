@@ -18,7 +18,13 @@ from rapidfuzz import fuzz, process
 _PUNCT = re.compile(r"[^a-z0-9 ]+")
 _SPACES = re.compile(r"\s+")
 _DISTRICT_SUFFIX = re.compile(r"\b(district|dist|distt|zilla|jilla)\b")
-_COMMISSIONERATE = re.compile(r"\b(commissionerate|commr|commissioner|comm|police commissionerate|pc)\b")
+_COMMISSIONERATE = re.compile(r"\b(commissionerate|commissionarate|commr|commissioner|comm|police commissionerate|cp|pc)\b")
+# NCRB reports by POLICE district. A revenue district is often split into several police units
+# ('Jaipur East', 'Jaipur Rural', 'Jaipur Crime'), so these qualifiers are dropped as a late fallback
+# — only after the full name has failed to match, so real names like 'East Godavari' are untouched.
+_DIRECTION = r"(?:north|south)\s+(?:east|west)|north|south|east|west|upper|lower|central|eastern|western"
+_POLICE_QUALIFIER = re.compile(rf"\b(rural|city|urban|metro|metropolitan|crime|police district|police|{_DIRECTION})\b")
+_TRAILING_DIRECTION = re.compile(rf"^(?P<base>.+?)\s+\(?(?P<dir>{_DIRECTION})\)?$")
 
 
 def normalize_text(value: str | None) -> str:
@@ -158,15 +164,36 @@ class DistrictNormalizer:
             if did in self.by_id:
                 return MatchResult(key, did, self.by_id[did]["name"], "alias", 100, [note] if note else [])
         stripped = _SPACES.sub(" ", _DISTRICT_SUFFIX.sub(" ", key)).strip()
-        if stripped != key and stripped in table:
-            d = table[stripped]
-            return MatchResult(key, d["id"], d["name"], "exact")
+        if stripped != key and stripped:
+            # recurse so 'Belagavi District' reaches the alias table as well as the registry
+            hit = self._lookup_in_state(state_code, stripped, fuzzy_threshold)
+            if hit:
+                hit.input = key
+                return hit
         if _COMMISSIONERATE.search(key):
             base = _SPACES.sub(" ", _COMMISSIONERATE.sub(" ", stripped)).strip()
             hit = self._lookup_in_state(state_code, base, fuzzy_threshold) if base and base != key else None
             if hit:
                 hit.method = "commissionerate"
                 hit.notes.append("Police commissionerate approximated to its revenue district; boundaries may not coincide.")
+                return hit
+        # NCRB writes the direction last ('Kameng East', 'Garo Hills South West'); the registry writes it first
+        reversed_dir = _TRAILING_DIRECTION.match(stripped)
+        if reversed_dir:
+            flipped = f"{reversed_dir['dir']} {reversed_dir['base']}".strip()
+            if flipped in table:
+                d = table[flipped]
+                return MatchResult(key, d["id"], d["name"], "alias", 100,
+                                   ["Direction written last by the source; matched to the registry spelling."])
+        # a police unit inside a revenue district: drop the qualifier and match the parent
+        base = _SPACES.sub(" ", _POLICE_QUALIFIER.sub(" ", stripped)).strip()
+        if base and base != stripped:
+            # recurse so a stripped name still goes through the alias table ('Ahmedabad City' -> Ahmadabad)
+            hit = self._lookup_in_state(state_code, base, fuzzy_threshold)
+            if hit:
+                hit.method = "police_unit"
+                hit.notes.append(f"Police unit '{key}' aggregated into its revenue district; NCRB reports by "
+                                 "police district, so several units can share one boundary.")
                 return hit
         if table:
             best = process.extractOne(stripped, list(table.keys()), scorer=fuzz.ratio)

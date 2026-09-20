@@ -29,8 +29,16 @@ router = APIRouter()
 # ---- datasets --------------------------------------------------------------------------------
 @router.get("/datasets", response_model=list[DatasetOut], tags=["datasets"])
 def datasets():
+    """Listed in the order the app should prefer them, so the client can take the first one.
+
+    A justice-only dataset carries no crime records and cannot drive the crime maps, so it never
+    leads the list even though it is official — otherwise the dashboard opens on an empty panel.
+    """
+    store = get_store()
+    ds = store.datasets()
     order = {"official": 0, "uploaded": 1, "demo": 2}
-    return sorted(get_store().datasets(), key=lambda d: (order.get(d["kind"], 3), d["dataset_id"]))
+    return sorted(ds, key=lambda d: (not (d.get("coverage") or {}).get("records_accepted"),
+                                     order.get(d["kind"], 3), d["dataset_id"]))
 
 
 @router.get("/datasets/{dataset_id}", response_model=DatasetOut, tags=["datasets"])

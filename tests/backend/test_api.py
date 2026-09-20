@@ -22,6 +22,14 @@ def test_every_analytical_response_names_its_dataset(client):
         assert body["dataset"]["kind"] == "demo" and body["dataset"]["notice"]
 
 
+def test_datasets_are_listed_in_the_order_the_app_should_prefer(client):
+    """A justice-only dataset has no crime records, so it must never lead the list: the client takes
+    the first entry as its default and would otherwise open on an empty dashboard."""
+    ds = client.get("/api/datasets").json()
+    assert ds, "no datasets available"
+    assert (ds[0].get("coverage") or {}).get("records_accepted")
+
+
 def test_unknown_dataset_404(client):
     assert client.get("/api/summary", params={"dataset": "nope"}).status_code == 404
 

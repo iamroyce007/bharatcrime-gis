@@ -69,3 +69,133 @@ MP,Narmadapuram,MP-hoshangabad,Renamed 2022
 AP,Y.S.R.,AP-kadapa-ysr,Census 2011 name for Kadapa (YSR) district
 AP,YSR,AP-kadapa-ysr,Renamed Cuddapah -> Y.S.R. Kadapa
 AP,Cuddapah,AP-kadapa-ysr,Former name of Kadapa (YSR)
+AP,Anantapuramu,AP-anantapur,spelling or official rename
+AR,Pakkessang,AR-pakke-kessang,spelling or official rename
+AS,Sibsagar,AS-sivasagar,spelling or official rename
+AS,South Salmara,AS-south-salmara-mankachar,spelling or official rename
+BR,Purnea,BR-purnia,spelling or official rename
+CG,Bizapur,CG-bijapur,spelling or official rename
+CG,Kabirdham,CG-kabeerdham,spelling or official rename
+CG,Mungali,CG-mungeli,spelling or official rename
+CG,Sarguja,CG-surguja,spelling or official rename
+CG,Janjgir,CG-janjgir-champa,spelling or official rename
+CG,Dantewara,CG-dakshin-bastar-dantewada,spelling or official rename
+CG,Kanker,CG-uttar-bastar-kanker,spelling or official rename
+GJ,Arvalli,GJ-aravali,spelling or official rename
+GJ,Chhotaudepur,GJ-chhota-udaipur,spelling or official rename
+GJ,Mehsana,GJ-mahesana,spelling or official rename
+GJ,Dang,GJ-the-dangs,spelling or official rename
+GJ,Botad,GJ-batod,spelling or official rename
+GJ,Dahod,GJ-dohad,spelling or official rename
+GJ,Kachchh East(G),GJ-kachchh,spelling or official rename
+GJ,Kachchh West(B),GJ-kachchh,spelling or official rename
+JH,Koderma,JH-kodarma,spelling or official rename
+JH,Saraikela,JH-saraikela-kharsawan,spelling or official rename
+JK,Budgam,JK-badgam,spelling or official rename
+JK,Poonch,JK-punch,spelling or official rename
+JK,Shopian,JK-shupiyan,spelling or official rename
+KA,Kalaburgi,KA-gulbarga,spelling or official rename
+KA,Mangaluru,KA-dakshina-kannada,spelling or official rename
+KA,Hubballi Dharwad,KA-dharwad,spelling or official rename
+LA,Leh,LA-leh-ladakh,spelling or official rename
+MH,Beed,MH-bid,spelling or official rename
+MH,Raigad,MH-raigarh,spelling or official rename
+MH,Nasik,MH-nashik,spelling or official rename
+MH,Dharashiv,MH-osmanabad,Renamed 2023 (Osmanabad -> Dharashiv)
+MH,Chhatrapati Sambhajinagar,MH-aurangabad,Renamed 2023 (Aurangabad -> Chhatrapati Sambhajinagar)
+MP,Khandwa,MP-khandwa-east-nimar,spelling or official rename
+MP,Khargone,MP-khargone-west-nimar,spelling or official rename
+MP,Narsinghpur,MP-narsimhapur,spelling or official rename
+OD,Bolangir,OD-balangir,spelling or official rename
+OD,Boudh,OD-baudh,spelling or official rename
+OD,Deogarh,OD-debagarh,spelling or official rename
+OD,Keonjhar,OD-kendujhar,spelling or official rename
+OD,Khurda,OD-khordha,spelling or official rename
+OD,Balasore,OD-baleshwar,spelling or official rename
+OD,Sonepur,OD-subarnapur,spelling or official rename
+PB,Ferozepur,PB-firozpur,spelling or official rename
+PB,Ropar,PB-rupnagar,spelling or official rename
+PB,SAS Nagar,PB-sahibzada-ajit-singh-nagar,spelling or official rename
+PB,SBS Nagar,PB-shahid-bhagat-singh-nagar,spelling or official rename
+RJ,Chittorgarh,RJ-chittaurgarh,spelling or official rename
+RJ,Dholpur,RJ-dhaulpur,spelling or official rename
+TG,Jagityal,TG-jagtial,spelling or official rename
+TG,Bhadradri Kothagudem,TG-bhadradri,spelling or official rename
+TG,Jayashankar Bhupalpalli,TG-jayashankar,spelling or official rename
+TG,Jogulamba Gadwal,TG-jogulamba,spelling or official rename
+TG,Kumaram Bheem Asifabad,TG-komaram-bheem,spelling or official rename
+TN,Kanchipuram,TN-kancheepuram,spelling or official rename
+TN,Nilgiris,TN-the-nilgiris,spelling or official rename
+TN,Thirunelveli,TN-tirunelveli,spelling or official rename
+TN,Tiruppattur,TN-tirupathur,spelling or official rename
+TN,Trichy,TN-tiruchirappalli,spelling or official rename
+TR,Unakoti,TR-unokoti,spelling or official rename
+TR,North,TR-north-tripura,spelling or official rename
+TR,South,TR-south-tripura,spelling or official rename
+TR,West,TR-west-tripura,spelling or official rename
+UK,Pauri Garhwal,UK-garhwal,spelling or official rename
+UP,Badaun,UP-budaun,spelling or official rename
+UP,Chandoli,UP-chandauli,spelling or official rename
+UP,Khiri,UP-kheri,spelling or official rename
+UP,Raibareilly,UP-rae-bareli,spelling or official rename
+UP,Bhadohi,UP-sant-ravidas-nagar-bhadohi,spelling or official rename
+UP,Fatehgarh,UP-farrukhabad,spelling or official rename
+UP,Amroha,UP-jyotiba-phule-nagar,spelling or official rename
+UP,Kasganj,UP-kanshiram-nagar,spelling or official rename
+UP,Hathras,UP-mahamaya-nagar,spelling or official rename
+WB,Coochbehar,WB-koch-bihar,spelling or official rename
+SK,Gangtok,SK-east-district,spelling or official rename
+SK,Namchi,SK-south-district,spelling or official rename
+SK,Mangan,SK-north-district,spelling or official rename
+SK,Gyalshing,SK-west-district,spelling or official rename
+AS,Guwahati,AS-kamrup-metropolitan,NCRB police district inside this revenue district
+AS,Sadia,AS-tinsukia,NCRB police district inside this revenue district
+AS,Hamren,AS-karbi-anglong-west,NCRB police district inside this revenue district
+BR,Motihari,BR-purba-champaran,NCRB police district inside this revenue district
+BR,Bettiah,BR-pashchim-champaran,NCRB police district inside this revenue district
+BR,Bagaha,BR-pashchim-champaran,NCRB police district inside this revenue district
+BR,Naugachia,BR-bhagalpur,NCRB police district inside this revenue district
+CG,Jagdalpur,CG-bastar,NCRB police district inside this revenue district
+DL,Dwarka,DL-south-west,NCRB police district inside this revenue district
+DL,Rohini,DL-north-west,NCRB police district inside this revenue district
+HP,Baddi,HP-solan,NCRB police district inside this revenue district
+HP,Nurpur,HP-kangra,NCRB police district inside this revenue district
+HR,Hansi,HR-hisar,NCRB police district inside this revenue district
+JH,Chaibasa,JH-pashchimi-singhbhum,NCRB police district inside this revenue district
+JH,Jamshedpur,JH-purbi-singhbhum,NCRB police district inside this revenue district
+JK,Awantipora,JK-pulwama,NCRB police district inside this revenue district
+JK,Handwara,JK-kupwara,NCRB police district inside this revenue district
+JK,Sopore,JK-baramula,NCRB police district inside this revenue district
+KA,KGF,KA-kolar,NCRB police district inside this revenue district
+OD,Berhampur,OD-ganjam,NCRB police district inside this revenue district
+OD,Rourkela,OD-sundargarh,NCRB police district inside this revenue district
+PB,Batala,PB-gurdaspur,NCRB police district inside this revenue district
+PB,Khanna,PB-ludhiana,NCRB police district inside this revenue district
+RJ,Gangapur City,RJ-sawai-madhopur,NCRB police district inside this revenue district
+TG,Ramagundam,TG-peddapalli,NCRB police district inside this revenue district
+TN,Avadi,TN-thiruvallur,NCRB police district inside this revenue district
+TN,Tambaram,TN-chengalputtu,NCRB police district inside this revenue district
+WB,Bangaon,WB-north-twenty-four-parganas,NCRB police district inside this revenue district
+WB,Barasat,WB-north-twenty-four-parganas,NCRB police district inside this revenue district
+WB,Basirhat,WB-north-twenty-four-parganas,NCRB police district inside this revenue district
+WB,Bidhannagar,WB-north-twenty-four-parganas,NCRB police district inside this revenue district
+WB,Barrackpur,WB-north-twenty-four-parganas,NCRB police district inside this revenue district
+WB,Baruipur,WB-south-twenty-four-parganas,NCRB police district inside this revenue district
+WB,Diamond Harbour,WB-south-twenty-four-parganas,NCRB police district inside this revenue district
+WB,Sundarban,WB-south-twenty-four-parganas,NCRB police district inside this revenue district
+WB,Krishnagar,WB-nadia,NCRB police district inside this revenue district
+WB,Ranaghat,WB-nadia,NCRB police district inside this revenue district
+WB,Raiganj,WB-uttar-dinajpur,NCRB police district inside this revenue district
+WB,Islampur,WB-uttar-dinajpur,NCRB police district inside this revenue district
+WB,Asansol-Durgapur,WB-paschim-barddhaman,NCRB police district inside this revenue district
+WB,Chandannagar,WB-hugli,NCRB police district inside this revenue district
+WB,Siliguri,WB-darjiling,NCRB police district inside this revenue district
+WB,Jangipur,WB-murshidabad,NCRB police district inside this revenue district
+HR,Charkhi Dadri,HR-bhiwani,district reorganised after the 2021 boundary vintage; reported under its parent
+KA,Vijayanagara,KA-bellary,district reorganised after the 2021 boundary vintage; reported under its parent
+PB,Malerkotla,PB-sangrur,district reorganised after the 2021 boundary vintage; reported under its parent
+DH,D&N Haveli,DH-dadra-and-nagar-haveli,spelling or official rename
+DL,Outer,DL-north-west,NCRB police district inside this revenue district
+DL,Outer North,DL-north-west,NCRB police district inside this revenue district
+MH,Navi Mumbai,MH-thane,NCRB police district inside this revenue district
+MH,Pimpri Chinchwad,MH-pune,NCRB police district inside this revenue district
