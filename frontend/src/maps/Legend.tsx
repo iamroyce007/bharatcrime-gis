@@ -18,8 +18,10 @@ export function Swatch({ color, hatch }: { color?: string; hatch?: boolean }) {
   );
 }
 
-export function ChoroplethLegend({ title, unit, breaks, metric, diverging, info, className }: {
+export function ChoroplethLegend({ title, unit, breaks, metric, diverging, info, className, noDataLabel = "No data / denominator unavailable" }: {
   title: string; unit?: string; breaks: number[]; metric: string; diverging: boolean; info?: ReactNode; className?: string;
+  /** what the hatched swatch means on this map — not every layer has a denominator */
+  noDataLabel?: string;
 }) {
   const theme = useTheme((s) => s.theme);
   const items = legendItems(breaks, theme, diverging);
@@ -40,7 +42,7 @@ export function ChoroplethLegend({ title, unit, breaks, metric, diverging, info,
           </div>
         ))}
         <div className="flex items-center gap-2 text-[11.5px] text-muted">
-          <Swatch hatch /> No data / denominator unavailable
+          <Swatch hatch /> {noDataLabel}
         </div>
       </div>
     </div>

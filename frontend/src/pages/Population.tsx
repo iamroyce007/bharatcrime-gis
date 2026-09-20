@@ -63,6 +63,10 @@ export default function Population() {
 
   const sel = selected ? byId.get(selected) : undefined;
   const ranked = [...(d?.values ?? [])].filter((v) => v.value !== null).sort((a, b) => b.value! - a.value!);
+  // a total only means something for counts; for a rate or a share the median is the honest headline
+  const hasTotal = d?.summary.total !== null && d?.summary.total !== undefined;
+  const headline = sel ? sel.value : hasTotal ? d!.summary.total : d?.summary.median ?? null;
+  const headlineKind = hasTotal ? "total" : "median";
 
   return (
     <div>
@@ -94,7 +98,7 @@ export default function Population() {
 
       <div className="grid gap-4 p-6 xl:grid-cols-[286px_minmax(0,1fr)_330px]">
         <Card className="self-start">
-          <CardHeader title="Indicator" eyebrow={level === "state" ? "official projection" : "Census of India 2011"} />
+          <CardHeader title="Indicator" eyebrow={level === "state" ? "official projection" : ind?.estimated ? "derived from Census 2011" : "Census of India 2011"} />
           <div className="flex flex-col py-1">
             {forLevel.map((i) => (
               <button
@@ -142,6 +146,7 @@ export default function Population() {
                   metric={ind?.unit === "people" ? "count" : ind?.unit === "%" ? "share" : "rate"}
                   diverging={false}
                   info={ind?.description}
+                  noDataLabel={level === "district" ? "No Census 2011 figure" : "Not published"}
                 />
               )}
               {data.isFetching && <div className="glass absolute right-14 top-3 px-2 py-1 text-[11px] text-muted">updating…</div>}
@@ -154,8 +159,12 @@ export default function Population() {
             <CardHeader title={sel ? sel.name : "India"} eyebrow={`${d?.as_of ?? ""} · ${ind?.label ?? ""}`} info={ind?.description} />
             {data.isLoading ? <LoadingBlock /> : (
               <div className="grid grid-cols-2 gap-3 px-4 py-3">
-                <Stat label={ind?.label ?? "Value"} value={fmtValue(ind, sel ? sel.value : d?.summary.total ?? d?.summary.median)} sub={sel ? undefined : d?.summary.total !== null && d?.summary.total !== undefined ? "total" : "median"} />
-                <Stat label="In lakh" value={ind?.unit === "people" ? fmtLakh(sel ? sel.value : d?.summary.total) : "—"} sub="1 lakh = 100,000" />
+                <Stat
+                  className="col-span-2"
+                  label={sel ? ind?.label ?? "Value" : `${ind?.label ?? "Value"} — ${headlineKind}`}
+                  value={fmtValue(ind, headline)}
+                  sub={ind?.unit === "people" ? `${fmtLakh(headline)} · ${fmtInt(headline)} people` : ind?.unit}
+                />
                 <Stat label="Highest" value={fmtValue(ind, d?.summary.max)} sub={ranked[0]?.name} />
                 <Stat label="Lowest" value={fmtValue(ind, d?.summary.min)} sub={ranked[ranked.length - 1]?.name} />
               </div>
