@@ -1,6 +1,6 @@
 import {
   Activity, BarChart3, Gavel, BookOpen, BrainCircuit, CalendarClock, Database, FileSearch, Flame, GitCompareArrows, Info, LayoutDashboard,
-  Library, Map as MapIcon, Menu, Moon, Network, ScatterChart, Sun, X,
+  Library, Map as MapIcon, Menu, Moon, Network, ScatterChart, Sun, Users, X,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
@@ -19,6 +19,7 @@ export const NAV: { group: string; items: { to: string; label: string; icon: typ
       { to: "/explorer", label: "Crime Explorer", icon: BarChart3 },
       { to: "/map", label: "India Map", icon: MapIcon },
       { to: "/districts", label: "District Comparison", icon: GitCompareArrows },
+      { to: "/population", label: "Population & Density", icon: Users },
       { to: "/data", label: "Data Explorer", icon: Database },
     ],
   },

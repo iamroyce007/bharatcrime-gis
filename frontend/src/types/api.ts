@@ -526,3 +526,68 @@ export interface JusticeDataset {
   notice: string | null;
   justice_coverage: { records: number; years: number[]; states_covered: number; measures: string[] } | null;
 }
+
+export interface PopulationIndicatorInfo {
+  id: string;
+  label: string;
+  unit: string;
+  levels: string[];
+  decimals: number;
+  description: string;
+  estimated: boolean;
+}
+
+export interface PopulationSource {
+  id: string;
+  title: string;
+  publisher: string;
+  url: string;
+  reference_date: string;
+  tables?: string[];
+  note?: string;
+}
+
+export interface PopulationCatalog {
+  years: number[];
+  current_year: number;
+  indicators: PopulationIndicatorInfo[];
+  levels: {
+    state: { count: number; years: number[]; source: string };
+    district: { count: number; with_census_2011: number; without_census_2011: number; year: number; source: string };
+  };
+  sources: PopulationSource[];
+  caveats: string[];
+  ethics_note: string;
+  built_at: string;
+  license: string;
+}
+
+export interface PopulationValue {
+  id: string;
+  name: string;
+  state_code: string;
+  value: number | null;
+}
+
+export interface PopulationIndicator {
+  indicator: PopulationIndicatorInfo;
+  level: Level;
+  year: number;
+  as_of: string;
+  basis: string;
+  values: PopulationValue[];
+  breaks: number[];
+  summary: { areas: number; with_data: number; min: number | null; max: number | null; median: number | null; total: number | null };
+  ethics_note: string;
+  warnings: string[];
+}
+
+export interface PopulationProfile {
+  id: string;
+  name: string;
+  level: Level;
+  as_of: string;
+  state_code: string;
+  indicators: (PopulationIndicatorInfo & { value: number | null; rank: number | null; of: number })[];
+  ethics_note: string;
+}

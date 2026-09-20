@@ -34,6 +34,12 @@ export function fmtPopulation(v: number | null | undefined): string {
   return inFull.format(v);
 }
 
+/** Plain lakh figure: 1 lakh = 100,000. Used beside exact counts so both conventions are readable. */
+export function fmtLakh(v: number | null | undefined): string {
+  if (v === null || v === undefined || Number.isNaN(v)) return "—";
+  return `${(v / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 2 })} lakh`;
+}
+
 export function fmtMetric(metric: string, v: number | null | undefined): string {
   switch (metric) {
     case "count":

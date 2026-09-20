@@ -1,6 +1,7 @@
 import type {
   Category, Choropleth, JusticeCatalog, JusticeDataset, JusticeRates, JusticeTrends, Clusters, CrimeRecord, DataQuality, Dataset, DistrictInfo, DistrictProfile, Distribution, Envelope, Hotspots,
   KdeResult, LayerCatalog, MLRun, MLStatus, MoranSeries, Page, PointClusters, PointCoverage, Ranking, Relationship,
+  PopulationCatalog, PopulationIndicator, PopulationProfile,
   RelationshipVariable, SearchHit, SeasonalProfile, StateInfo, Summary, Trends, WeekdayProfile,
 } from "@/types/api";
 
@@ -97,4 +98,8 @@ export const api = {
   justiceRates: (p: Params) => getJson<Envelope<JusticeRates>>("/api/justice/rates", p),
   justiceTrends: (p: Params) => getJson<Envelope<JusticeTrends>>("/api/justice/trends", p),
   justiceExportUrl: (p: Params) => buildUrl("/api/justice/export.csv", p),
+  populationCatalog: () => getJson<PopulationCatalog>("/api/population/catalog"),
+  populationIndicator: (p: Params) => getJson<PopulationIndicator>("/api/population/indicator", p),
+  populationProfile: (id: string, p: Params) => getJson<PopulationProfile>(`/api/population/profile/${encodeURIComponent(id)}`, p),
+  populationExportUrl: (p: Params) => buildUrl("/api/population/export.csv", p),
 };

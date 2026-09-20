@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from app.analytics.metrics import class_breaks
 from app.core.config import get_settings
 from app.services.analytics import AnalysisUnavailable
 
@@ -221,6 +222,7 @@ def indicator(indicator_id: str, level: str = "state", year: int | None = None) 
         "as_of": as_of,
         "basis": basis,
         "values": values,
+        "breaks": class_breaks(present, 5),
         "summary": {"areas": len(values), "with_data": len(present),
                     "min": min(present) if present else None, "max": max(present) if present else None,
                     "median": float(np.median(present)) if present else None,
