@@ -6,7 +6,7 @@ import pandas as pd
 
 from app.analytics.metrics import class_breaks, safe_records
 from app.core.cache import ttl_cached
-from app.services import analytics, justice, reference
+from app.services import analytics, justice, population, reference
 from app.services.analytics import AnalysisUnavailable
 from app.services.store import get_store
 
@@ -37,12 +37,22 @@ def _records(dataset_id: str) -> pd.DataFrame:
     return get_store().justice_outcomes(dataset_id)
 
 
+def _population_source(dataset_id: str) -> str:
+    """Where the rate denominator comes from: the dataset's own table, or the official reference layer."""
+    pop = get_store().population(dataset_id)
+    if pop is not None and not pop.empty:
+        return "dataset"
+    return "reference" if population.available() else "none"
+
+
 def _population(dataset_id: str, level: str) -> pd.Series | None:
-    """Population by (id, year) from the same dataset only; states need every mapped district."""
+    """Population by (id, year); states need every mapped district when it comes from the dataset."""
     store = get_store()
     pop = store.population(dataset_id)
     if pop is None or pop.empty:
-        return None
+        # NCRB's own State/UT tables carry no population, so fall back to the official projections
+        # NCRB itself uses as a denominator. Never silently mixed: the response says which was used.
+        return population.denominator(level) if population.available() else None
     if level == "district":
         return pop.dropna(subset=["year"]).astype({"year": int}).set_index(["district_id", "year"])["population"].rename_axis(["id", "year"])
     panel = analytics.district_year_panel(dataset_id)
@@ -63,7 +73,7 @@ def _names(level: str) -> dict[str, str]:
 def catalog(dataset_id: str) -> dict:
     recs = _records(dataset_id)
     meta = get_store().dataset(dataset_id)
-    has_pop = get_store().population(dataset_id) is not None and not get_store().population(dataset_id).empty
+    pop_source = _population_source(dataset_id)
     labels = justice.measure_labels()
     cat_labels = {c["id"]: c["label"] for c in reference.category_taxonomy()["categories"]}
     categories = sorted(recs["category_id"].unique().tolist()) if len(recs) else []
@@ -75,9 +85,11 @@ def catalog(dataset_id: str) -> dict:
         "categories": [{"id": c, "label": "All IPC crimes" if c == justice.TOTAL else cat_labels.get(c, c)} for c in categories],
         "measures": [{"id": m, "label": labels.get(m, m)} for m in sorted(recs["measure"].unique())] if len(recs) else [],
         "rates": [{**{k: spec[k] for k in ("id", "label", "unit", "stage", "definition", "caveat")},
-                   **justice.rate_availability(recs, has_pop)[spec["id"]]} for spec in justice.rate_specs().values()],
+                   **justice.rate_availability(recs, pop_source != "none")[spec["id"]]} for spec in justice.rate_specs().values()],
         "sources": [{k: r.get(k) for k in ("source", "stage", "years", "records_accepted", "rate_validation", "warnings")} for r in report],
         "provenance": {k: meta.get(k) for k in ("provider", "source_url", "license", "imported_at", "kind", "notice")},
+        "population_source": pop_source,
+        "population_note": None if pop_source != "reference" else population.DENOMINATOR_NOTE["state"],
         "ethics_note": ETHICS_NOTE,
     }
 
@@ -132,6 +144,9 @@ def rates(dataset_id: str, rate: str, year: int | None, category: str | None, le
     rows.sort(key=lambda x: (x["value"] is None, -(x["value"] or 0)))
     missing = sum(1 for r in rows if r["value"] is None)
     warnings = [f"{missing} {level}s lack a component of this rate and are shown as 'no data'."] if missing else []
+    pop_source = _population_source(dataset_id)
+    if "@population" in str(spec.get("denominator")) and pop_source == "reference":
+        warnings.append("Denominator: " + population.DENOMINATOR_NOTE[level])
     nat = national.iloc[0] if len(national) else None
     return {
         "rate": {k: spec[k] for k in ("id", "label", "unit", "definition", "caveat")},

@@ -157,7 +157,9 @@ def test_api_justice_catalog_and_rates(client, justice_dataset):
     cat = client.get("/api/justice/catalog", params={"dataset": justice_dataset}).json()["data"]
     assert cat["years"] == [2020, 2021, 2023]
     rates = {r["id"]: r for r in cat["rates"]}
-    assert rates["conviction_rate"]["available"] and not rates["arrests_per_100k"]["available"]
+    # NCRB State/UT tables carry no population, so the denominator comes from the official projections
+    assert rates["conviction_rate"]["available"] and rates["arrests_per_100k"]["available"]
+    assert cat["population_source"] == "reference" and "projection" in cat["population_note"]
     res = client.get("/api/justice/rates", params={"dataset": justice_dataset, "rate": "conviction_rate", "year": 2020}).json()["data"]
     od = next(v for v in res["values"] if v["id"] == "OD")
     assert od["value"] == 30.0 and od["published"] == 45.0
@@ -173,8 +175,19 @@ def test_api_justice_trends_export_and_errors(client, justice_dataset):
     csv = client.get("/api/justice/export.csv", params={"dataset": justice_dataset, "year": 2020})
     assert csv.status_code == 200 and "conviction_rate" in csv.text
     assert client.get("/api/justice/rates", params={"dataset": justice_dataset, "rate": "nope"}).status_code == 422
-    assert client.get("/api/justice/rates", params={"dataset": justice_dataset, "rate": "arrests_per_100k"}).status_code == 422
     assert client.get("/api/justice/catalog", params={"dataset": "demo_synthetic_v1"}).status_code == 404
+
+
+def test_population_denominator_comes_from_the_reference_layer(client, justice_dataset):
+    """A justice-only dataset has no population of its own; rates fall back to the official projections
+    and say so, rather than silently reporting no data."""
+    from app.services import population
+
+    res = client.get("/api/justice/rates", params={"dataset": justice_dataset, "rate": "arrests_per_100k", "year": 2020}).json()["data"]
+    kl = next(v for v in res["values"] if v["id"] == "KL")
+    assert kl["denominator"] == population.denominator("state")[("KL", 2020)]
+    assert kl["value"] == pytest.approx(1200 / kl["denominator"] * 1e5, abs=1e-3)
+    assert any("Denominator:" in w for w in res["warnings"])
 
 
 def test_justice_only_dataset_is_not_default_for_crime_pages(client, justice_dataset):
