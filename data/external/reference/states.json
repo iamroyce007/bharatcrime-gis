@@ -8,7 +8,7 @@
     {"code": "BR", "name": "Bihar", "type": "State", "aliases": []},
     {"code": "CH", "name": "Chandigarh", "type": "UT", "aliases": []},
     {"code": "CG", "name": "Chhattisgarh", "type": "State", "aliases": ["Chattisgarh", "Chhatisgarh"]},
-    {"code": "DH", "name": "Dadra and Nagar Haveli and Daman and Diu", "type": "UT", "aliases": ["D & N Haveli", "D&N Haveli", "Dadra & Nagar Haveli", "Dadra and Nagar Haveli", "Daman & Diu", "Daman and Diu", "DNH and DD", "Dadra & Nagar Haveli and Daman & Diu", "Daman Diu", "Dadra and Nagar Haveli and Daman and Diu"]},
+    {"code": "DH", "name": "Dadra and Nagar Haveli and Daman and Diu", "type": "UT", "aliases": ["D & N Haveli", "D&N Haveli", "Dadra & Nagar Haveli", "Dadra and Nagar Haveli", "Daman & Diu", "Daman and Diu", "DNH and DD", "Dadra & Nagar Haveli and Daman & Diu", "Daman Diu", "Dadra and Nagar Haveli and Daman and Diu", "D&N Haveli and Daman & Diu", "DNH & DD"]},
     {"code": "DL", "name": "Delhi", "type": "UT", "aliases": ["Delhi UT", "NCT of Delhi", "Delhi (UT)", "National Capital Territory of Delhi"]},
     {"code": "GA", "name": "Goa", "type": "State", "aliases": []},
     {"code": "GJ", "name": "Gujarat", "type": "State", "aliases": []},

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -23,7 +24,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 import pandas as pd  # noqa: E402
 
 from app.services.importer import DatasetMeta, ImportResult, read_table, write_dataset  # noqa: E402
-from app.services.justice import import_justice_table  # noqa: E402
+from app.services.justice import import_justice_table, infer_year  # noqa: E402
 
 RAW = ROOT / "data" / "raw" / "ncrb"
 
@@ -39,9 +40,12 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    files = args.files or sorted(p for p in RAW.glob("*/*.csv") if not p.name.startswith(("state_ipc_crimes", "district_ipc_crimes")))
+    # justice tables only: district-wise and plain crime-count releases are imported by import_ncrb.py
+    skip = re.compile(r"district.?wise|state_ipc_crimes|district_ipc_crimes", re.I)
+    files = args.files or sorted(p for ext in ("csv", "xlsx") for p in RAW.glob(f"*/*.{ext}") if not skip.search(p.name))
     if not files:
-        print(f"No tables found. Download them first: python scripts/ingestion/fetch_ncrb_datagovin.py (files go to {RAW.relative_to(ROOT)})")
+        print(f"No tables found. Download them first: python scripts/ingestion/fetch_ncrb_tables.py --set justice "
+              f"(files go to {RAW.relative_to(ROOT)})")
         return 2
     sources = {}
     if (RAW / "sources.json").exists():
@@ -49,8 +53,12 @@ def main() -> int:
 
     frames, reports = [], []
     for f in files:
-        res = import_justice_table(read_table(f), year=args.year, source_name=f.name)
-        rep = {**res.report, "provenance": sources.get(f.name)}
+        prov = sources.get(f.name) or {}
+        # NCRB's own file names carry no year (TABLE17A2.xlsx); it comes from the download record,
+        # the published title, or the edition directory the file sits in.
+        year = args.year or prov.get("year") or infer_year(prov.get("title")) or infer_year(f.parent.name)
+        res = import_justice_table(read_table(f), year=year, source_name=f.name)
+        rep = {**res.report, "provenance": prov or None}
         reports.append(rep)
         status = "ERROR" if res.report["errors"] else "ok"
         rv = res.report.get("rate_validation", {})
@@ -75,12 +83,16 @@ def main() -> int:
     if args.dry_run:
         return 0
 
-    urls = sorted({s.get("page") for s in sources.values() if s.get("page")})
+    pages = sorted({s.get("page") for s in sources.values() if s.get("page") and s["file"] in {f.name for f in files}})
+    # the tables now come straight from ncrb.gov.in; the data.gov.in mirror (which needs an API key)
+    # is only the fallback recorded by the older fetch script
+    from_ncrb = any("ncrb.gov.in" in (p or "") for p in pages)
     meta = DatasetMeta(
         dataset_id=args.dataset_id, name=args.name, kind=args.kind,
-        provider="National Crime Records Bureau (NCRB), Ministry of Home Affairs — via Open Government Data Platform India",
-        source_url="https://www.data.gov.in/catalog/crime-india-2023" if not urls else urls[0],
-        license="Government Open Data License - India (GODL)",
+        provider="National Crime Records Bureau (NCRB), Ministry of Home Affairs"
+                 + ("" if from_ncrb else " — via Open Government Data Platform India"),
+        source_url=(pages[0] if pages else "https://www.ncrb.gov.in/crime-in-india-table-content.html"),
+        license="Government of India publication" if from_ncrb else "Government Open Data License - India (GODL)",
         description="Official NCRB 'Crime in India' State/UT tables: police disposal of IPC cases (17A.2), court disposal of IPC "
                     "cases (18A.2) and disposal of persons arrested under IPC (19A.6). Counts as published; rates recomputed.",
         geographic_level="state",

@@ -79,7 +79,14 @@ def read_table(path: Path) -> pd.DataFrame:
     path = Path(path)
     suffixes = "".join(path.suffixes).lower()
     if suffixes.endswith((".xlsx", ".xls")):
-        return pd.read_excel(path)
+        # NCRB's own workbooks are laid out for print (side-by-side panels, nested merged headers),
+        # so they are flattened first; anything else is read as an ordinary sheet.
+        from app.services.ncrb_excel import read_ncrb_excel
+
+        try:
+            return read_ncrb_excel(path)
+        except (ValueError, StopIteration):
+            return pd.read_excel(path)
     if suffixes.endswith(".json"):
         return pd.read_json(path)
     return pd.read_csv(path, compression="infer", encoding_errors="replace")

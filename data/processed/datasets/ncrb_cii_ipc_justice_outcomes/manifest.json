@@ -1,0 +1,87 @@
+{
+  "dataset_id": "ncrb_cii_ipc_justice_outcomes",
+  "name": "NCRB Crime in India \u2014 IPC arrests, charge-sheeting and court disposal (State/UT)",
+  "kind": "official",
+  "provider": "National Crime Records Bureau (NCRB), Ministry of Home Affairs",
+  "source_url": "https://www.ncrb.gov.in/crime-in-india-table-content.html?year=2023",
+  "license": "Government of India publication",
+  "description": "Official NCRB 'Crime in India' State/UT tables: police disposal of IPC cases (17A.2), court disposal of IPC cases (18A.2) and disposal of persons arrested under IPC (19A.6). Counts as published; rates recomputed.",
+  "geographic_level": "state",
+  "limitations": [
+    "State/UT level only; figures 'as per data provided by States/UTs' \u2014 NCRB advises against comparing States purely on crime figures.",
+    "Disposals in a year relate to cases registered in many earlier years (backlog), not only to that year's crime.",
+    "Persons are counted per case; one person can appear in several cases.",
+    "IPC tables only; from July 2024 new offences are registered under the Bharatiya Nyaya Sanhita (BNS)."
+  ],
+  "notice": null,
+  "imported_at": "2026-09-20T15:00:10+00:00",
+  "source_files": [
+    "/Users/anirudhramakrishnan/Downloads/GIS/bharatcrime-gis/data/raw/ncrb/2023/TABLE17A2.xlsx",
+    "/Users/anirudhramakrishnan/Downloads/GIS/bharatcrime-gis/data/raw/ncrb/2023/TABLE18A2.xlsx",
+    "/Users/anirudhramakrishnan/Downloads/GIS/bharatcrime-gis/data/raw/ncrb/2023/TABLE19A6.xlsx"
+  ],
+  "files": [
+    "crime_records.csv.gz",
+    "justice_outcomes.csv.gz"
+  ],
+  "coverage": {
+    "records_accepted": 0
+  },
+  "justice_coverage": {
+    "records": 1692,
+    "years": [
+      2023
+    ],
+    "states_covered": 36,
+    "districts_covered": 0,
+    "measures": [
+      "cases_abated_court",
+      "cases_acquitted",
+      "cases_chargesheeted",
+      "cases_chargesheeted_current_year",
+      "cases_chargesheeted_prev_year",
+      "cases_compounded",
+      "cases_convicted",
+      "cases_convicted_current_year",
+      "cases_convicted_prev_year",
+      "cases_discharged",
+      "cases_disposed_by_courts",
+      "cases_disposed_by_police",
+      "cases_disposed_without_trial",
+      "cases_not_investigated",
+      "cases_pending_investigation_end",
+      "cases_pending_investigation_start",
+      "cases_pending_trial_end",
+      "cases_pending_trial_start",
+      "cases_plea_bargaining",
+      "cases_quashed_court",
+      "cases_quashed_investigation",
+      "cases_reopened",
+      "cases_reported",
+      "cases_sent_for_trial",
+      "cases_stayed_court",
+      "cases_stayed_investigation",
+      "cases_transferred",
+      "cases_withdrawn_investigation",
+      "cases_withdrawn_prosecution",
+      "final_reports_total",
+      "final_reports_true",
+      "fr_abated",
+      "fr_false",
+      "fr_mistake_of_fact",
+      "fr_non_cognizable",
+      "persons_acquitted",
+      "persons_arrested",
+      "persons_chargesheeted",
+      "persons_convicted",
+      "persons_discharged",
+      "published_chargesheeting_rate",
+      "published_conviction_rate",
+      "published_court_pendency_rate",
+      "published_police_pendency_rate",
+      "total_cases_for_investigation",
+      "total_cases_for_trial",
+      "trials_completed"
+    ]
+  }
+}
