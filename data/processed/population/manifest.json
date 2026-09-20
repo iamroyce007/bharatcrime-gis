@@ -1,0 +1,63 @@
+{
+  "built_at": "2026-09-20T14:29:27+00:00",
+  "kind": "official",
+  "license": "Government Open Data License - India (GODL) / Census of India terms of use",
+  "current_year": 2026,
+  "state_years": [
+    2011,
+    2036
+  ],
+  "states": 36,
+  "districts": 735,
+  "districts_with_census_2011": 638,
+  "districts_without_census_2011": {
+    "AR": 9,
+    "AS": 7,
+    "CG": 10,
+    "DL": 2,
+    "GJ": 7,
+    "LA": 1,
+    "MH": 1,
+    "ML": 5,
+    "MN": 7,
+    "MP": 2,
+    "MZ": 3,
+    "PB": 2,
+    "TG": 23,
+    "TN": 6,
+    "TR": 4,
+    "UP": 4,
+    "WB": 4
+  },
+  "census_districts_merged_into_one_boundary": 0,
+  "sources": [
+    {
+      "id": "ncp_projections_2019",
+      "title": "Population Projections for India and States 2011-2036",
+      "publisher": "Report of the Technical Group on Population Projections, National Commission on Population, Ministry of Health & Family Welfare, Government of India (July 2020)",
+      "url": "https://main.mohfw.gov.in/sites/default/files/Population%20Projection%20Report%202011-2036%20-%20upload_compressed_0.pdf",
+      "reference_date": "1 March of each year",
+      "tables": [
+        "Table 8 \u2014 projected total population by sex, 2011\u20132036",
+        "Table 9 \u2014 projected urban population by sex, 2011\u20132036",
+        "Table 21 \u2014 quinquennial totals (used to verify the extraction)"
+      ],
+      "note": "These are the projections the Registrar General and NCRB themselves use as rate denominators between censuses. Census 2011 is the last completed enumeration; the next census had not been conducted when this layer was built."
+    },
+    {
+      "id": "census_2011_pca",
+      "title": "Census of India 2011 \u2014 Primary Census Abstract (DDW_PCA0000_2011_Indiastatedist)",
+      "publisher": "Office of the Registrar General & Census Commissioner, India",
+      "url": "https://censusindia.gov.in/census.website/data/census-tables",
+      "reference_date": "1 March 2011",
+      "note": "Enumerated counts, not estimates. Scheduled Caste / Scheduled Tribe columns of the PCA are deliberately not imported."
+    }
+  ],
+  "caveats": [
+    "State/UT figures for years after 2011 are official projections, not an enumeration.",
+    "District figures are Census 2011 counts. Districts created after 2011 have no Census counterpart and are shown as no data rather than estimated.",
+    "`persons_estimated` scales a district's 2011 count by its State/UT's projected growth: it assumes uniform growth inside the State/UT and ignores district boundary changes since 2011.",
+    "Density uses the area of the boundary actually drawn on the map, which can differ slightly from officially published areas.",
+    "Population describes how many people live somewhere. It is a denominator for rates \u2014 it is not a measure of crime and says nothing about how safe an area is."
+  ]
+}

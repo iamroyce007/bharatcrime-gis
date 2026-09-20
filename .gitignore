@@ -14,3 +14,6 @@ data/external/osm/
 data/processed/analysis_runs/
 data/processed/datasets/uploaded_*/
 .claude/launch.json
+# large official source documents — re-downloaded by the ingestion scripts (see data/README.md)
+data/raw/census/
+data/raw/population_projections/
