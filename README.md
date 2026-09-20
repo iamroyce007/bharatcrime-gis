@@ -4,7 +4,12 @@
 
 > **Ethics statement.** This system analyzes reported and recorded crime data at aggregate geographic and temporal levels. It does not determine whether an individual is likely to commit a crime, does not profile individuals or communities, and should not be used as the sole basis for policing or resource-allocation decisions. Reported crime data may reflect reporting, recording, and data-collection practices in addition to underlying crime incidence.
 
-> **Data notice.** The repository ships with real administrative boundaries (geoBoundaries) and a **DEMO DATA — NOT OFFICIAL NCRB DATA** dataset of synthetic values so the app works straight after cloning. Official NCRB tables are imported with the ingestion CLI and are always kept separate from demo and user-uploaded data.
+> **Data notice.** The app opens on **official NCRB data**: district-wise IPC crimes for 2023 and the
+> State/UT arrest, charge-sheeting and court-disposal tables, fetched straight from ncrb.gov.in (no API
+> key), alongside the official population projections and Census 2011 detail. A clearly labelled
+> **DEMO DATA — NOT OFFICIAL NCRB DATA** panel of synthetic values ships too, so every module including
+> the multi-year temporal and ML pages works after cloning. Official, uploaded and demo data live in
+> separate dataset directories, each with its own manifest, and are never mixed or silently swapped.
 
 ---
 
@@ -42,7 +47,7 @@
 | **Spatial Clusters** | K-Means (silhouette-selected k), DBSCAN, HDBSCAN on standardised district feature vectors; neutral "Cluster A/B/C" profiles; PCA view |
 | **Spatial Relationships** | Pearson (Fisher CI), Spearman, OLS with HC3 SEs, Moran's I on residuals, explicit association ≠ causation notes |
 | **Population & Density** | Official State/UT projections 2011–2036 and Census 2011 district detail: population, people per km², share of India, urban share, sex ratio, literacy, household size, growth — in lakh and crore, with per-lakh rates |
-| **Arrests & Convictions** | Official NCRB State/UT charge-sheeting, investigation pendency, conviction, trial pendency and persons-level rates (2017–2023), recomputed from counts and validated against published rates |
+| **Arrests & Convictions** | Official NCRB State/UT charge-sheeting, investigation pendency, conviction, trial pendency and persons-level rates, recomputed from counts — all 144 rates NCRB published for 2023 reproduce exactly |
 | **ML Analysis** | Persistence baseline, Poisson GLM, Random Forest, XGBoost on district-year panels; strict temporal split + rolling-origin CV; feature importance and SHAP |
 | **Data Explorer** | Data-quality panel (unknown districts/states, duplicates, missing denominators, invalid coordinates, coverage matrix, matches for review), record browser, validated upload |
 | **Data Sources / Methodology / About** | Provenance of every dataset, source registry, research-style methodology with formulas, ethics & limitations |
@@ -357,11 +362,15 @@ Boundaries are used for statistical aggregation only and are **not an authoritat
 
 * **Under-reporting**, which varies by crime type, place and social group.
 * **Changes in reporting practices** (online FIRs, help desks, campaigns) can raise recorded counts without any change in incidence.
-* **Boundary changes**: new districts, state reorganisations (Telangana 2014, Ladakh 2019), and police jurisdictions that differ from revenue districts.
+* **Boundary changes**: state reorganisations (Telangana 2014, Ladakh 2019) and districts created after the 2021 boundary vintage. Andhra Pradesh went from 13 districts to 26 in 2022 and Rajasthan added 17 in 2023; those have no boundary here, so 45 of NCRB's 959 reporting units and 3.4% of 2023 cases are reported by name and left unmatched rather than assigned to a neighbour.
+* **Police vs revenue districts**: NCRB reports by police district. Commissionerates and `X Rural` / `X City` units are folded into their revenue district and summed, which means a mapped district's figure can cover a slightly different area than its boundary.
+* **One year of district data**: NCRB publishes district-wise tables as .xlsx for the 2023 edition only, so the temporal, seasonality and ML modules run on the demo panel unless you add earlier years.
+* **Context variables are synthetic**: `urbanization`, `road_density`, `nightlight_index` and friends ship as demo values. The Relationships and ML pages correlate against them until real OSM or raster context is imported.
 * **Population denominators**: the last census is 2011; later figures are projections; floating populations are not captured.
 * **Dataset gaps and definition changes** (e.g. IPC → BNS from July 2024).
 * **Ecological fallacy**: district patterns say nothing about individuals.
 * **Correlation ≠ causation.**
+* **Not remote sensing**: the VIIRS night-lights and Bhuvan land-cover entries in the layer catalogue are declared research extensions — there is no raster ingestion or zonal-statistics code in the repo.
 * **Implementation notes:** PostGIS code paths and Docker are written to spec but were validated here only through the file backend; XGBoost requires an OpenMP runtime.
 
 ## 15. Ethics

@@ -229,11 +229,11 @@ function NotImported() {
             This page only shows official NCRB figures — no synthetic values. Import them in three steps:
           </EmptyState>
           <ol className="flex list-decimal flex-col gap-2 px-10 pb-6 text-[13px] text-ink-2">
-            <li>Create a free API key on <a className="text-accent underline" href="https://www.data.gov.in" target="_blank" rel="noreferrer">data.gov.in</a> (sign in → My Account → API key) and set <code className="num">DATA_GOV_IN_API_KEY</code> in <code className="num">.env</code>.</li>
-            <li><code className="num">python scripts/ingestion/fetch_ncrb_datagovin.py</code> — downloads tables 17A.2, 18A.2 and 19A.6 for 2017–2023.</li>
-            <li><code className="num">python scripts/ingestion/import_ncrb_justice.py</code> — validates, recomputes rates and creates the official dataset. Restart the API.</li>
+            <li><code className="num">python scripts/ingestion/fetch_ncrb_tables.py --set justice</code> — downloads tables 17A.2, 18A.2 and 19A.6 straight from <a className="text-accent underline" href="https://www.ncrb.gov.in/crime-in-india-table-content.html" target="_blank" rel="noreferrer">ncrb.gov.in</a>. No API key, about 60 KB.</li>
+            <li><code className="num">python scripts/ingestion/import_ncrb_justice.py</code> — validates, recomputes every rate against NCRB's published value and creates the official dataset.</li>
+            <li>Restart the API.</li>
           </ol>
-          <div className="border-t border-line px-6 py-3 text-[12px] text-muted">Alternatively download the CSVs from the data.gov.in resource pages yourself into <code className="num">data/raw/ncrb/&lt;year&gt;/</code>; the importer detects table types from the columns.</div>
+          <div className="border-t border-line px-6 py-3 text-[12px] text-muted">NCRB publishes each table as an .xlsx file, so nothing here needs a registered key. You can also drop the files into <code className="num">data/raw/ncrb/&lt;year&gt;/</code> yourself — the importer detects the table type from the columns.</div>
         </Card>
       </div>
     </div>
