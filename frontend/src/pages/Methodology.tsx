@@ -11,7 +11,7 @@ const PIPELINE = ["Data ingestion", "Cleaning", "Geographic matching", "Normalis
 const TOC = [
   ["pipeline", "Pipeline"], ["ingestion", "Ingestion & cleaning"], ["matching", "Geographic matching"], ["normalisation", "Population normalisation"],
   ["kde", "Kernel density"], ["moran", "Moran's I"], ["gistar", "Getis–Ord Gi*"], ["dbscan", "DBSCAN / HDBSCAN / K-Means"],
-  ["relationships", "Relationships"], ["justice", "Arrest & conviction rates"], ["ml", "XGBoost & validation"], ["shap", "SHAP"], ["ethics", "Ethics & limitations"],
+  ["relationships", "Relationships"], ["justice", "Arrest & conviction rates"], ["population", "Population & density"], ["ml", "XGBoost & validation"], ["shap", "SHAP"], ["ethics", "Ethics & limitations"],
 ];
 
 export default function Methodology() {
@@ -62,6 +62,7 @@ export default function Methodology() {
           <h2 id="normalisation">Population normalisation</h2>
           <div className="formula">{"rate_i,t = cases_i,t / population_i,t × 100,000"}</div>
           <p>Raw counts mostly track population size, so maps default to rates. A rate is computed only when a population value exists for that district-year; state rates require every mapped district to have one. Missing denominators are displayed as "no data" (hatched), never as zero. Population figures between censuses are projections with their own error.</p>
+          <p>A dataset that carries its own population table is always used first. When it does not — NCRB's State/UT tables carry none — the denominator falls back to the official projection layer described under <a href="#population">Population &amp; density</a>, which is the same series NCRB itself uses. The two are never mixed silently: every response states which denominator produced it.</p>
 
           <h2 id="kde">Kernel Density Estimation (KDE)</h2>
           <div className="formula">{"f̂(s) = 1/(n·h²) · Σᵢ K( ‖s − sᵢ‖ / h ),   K(u) = (1/2π)·exp(−u²/2)"}</div>
@@ -92,6 +93,17 @@ export default function Methodology() {
           <div className="formula">{"Charge-sheeting rate = cases charge-sheeted ÷ total cases disposed off by police × 100      (17A: Col.18 ÷ Col.19)\nConviction rate      = cases convicted ÷ cases in which trials were completed × 100       (18A: Col.15 ÷ Col.18)\nTrial pendency       = cases pending trial at year end ÷ total cases for trial × 100     (18A: Col.20 ÷ Col.5)\nInvestigation pendency = cases pending investigation at year end ÷ total for investigation × 100\nPersons conviction rate = persons convicted ÷ (convicted + acquitted + discharged) × 100  (19A)"}</div>
           <p><b>Aggregation.</b> Rates for India or any group of States are ratios of summed components, Σ numerator ÷ Σ denominator — never averages of State rates, which would weight small UTs like large States. Published totals rows (e.g. "Total (All India)") are skipped and recomputed from States/UTs so every figure has the same coverage.</p>
           <p><b>Interpretation.</b> Disposals in a year relate to cases registered over many earlier years; a conviction rate describes court outcomes of trials completed that year, not the fate of that year's reported crime. Persons are counted per case. These indicators describe the functioning of police and courts for aggregate units — never the guilt of any individual or group.</p>
+
+          <h2 id="population">Population and density</h2>
+          <p>Population is a denominator and context, never a crime measure. Two official sources are used, and the app always says which one a figure came from.</p>
+          <ul>
+            <li><b>State/UT, 2011–2036.</b> <i>Population Projections for India and States 2011–2036</i> (Report of the Technical Group on Population Projections, National Commission on Population, MoHFW, July 2020) — annual totals by sex as on 1 March. This is the series the Registrar General and NCRB use as a rate denominator between censuses.</li>
+            <li><b>District.</b> Census of India 2011 Primary Census Abstract — enumerated counts of households, population, children aged 0–6, literates and workers. SC/ST columns are deliberately not imported.</li>
+          </ul>
+          <p><b>Extraction.</b> The projection tables print three States/UTs side by side under wrapped header cells, and the extracted header text does not reliably follow the column order. Each column block is therefore identified by matching its 2011/2016/2021/2026/2031/2036 values against the separately-labelled quinquennial table, to within the 1-thousand rounding difference between the two; a block that does not match exactly one State/UT stops the import rather than being guessed.</p>
+          <div className="formula">{"density_i     = population_i / area_km2_i          (area of the boundary drawn on this map)\nshare_i       = population_i / Σⱼ population_j × 100\nsex ratio_i   = females_i / males_i × 1,000\nper lakh      = count_i / population_i × 100,000   (1 lakh = 100,000; 1 crore = 100 lakh)"}</div>
+          <p><b>Districts and time.</b> Census district figures are fixed at 2011 and cannot be moved forward without assumption. 638 of the 640 Census districts match a current boundary; Jaintia Hills and Karbi Anglong were split after 2011 and are left unassigned rather than credited to one successor. 97 of the 735 current districts were created or renamed after 2011 and carry no Census figure — they are drawn as no data, never estimated into existence.</p>
+          <p><b>The one derived figure.</b> A district&apos;s estimated current population scales its 2011 count by its own State/UT&apos;s projected growth, <code>p̂ᵢ,t = pᵢ,2011 × (P_s,t / P_s,2011)</code>. That assumes growth was uniform inside the State/UT and ignores district boundary changes since 2011, so it is labelled an estimate in the indicator list, on the map, in the profile and in every export. It exists because a 2015-year district crime rate divided by a 2011 denominator is worse, not because the number is precise.</p>
 
           <h2 id="ml">XGBoost and temporal validation</h2>
           <div className="formula">{"ŷᵢ,t = Σₖ fₖ(xᵢ,t),  fₖ ∈ regression trees\nobj = Σ ℓ_Poisson(yᵢ,t, ŷᵢ,t) + Σₖ [ γTₖ + ½λ‖wₖ‖² ]"}</div>

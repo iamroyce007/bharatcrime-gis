@@ -41,6 +41,7 @@
 | **District Comparison** | District crime fingerprint, radar vs state/national composition, neighbours, cosine/Jensen–Shannon similarity, A-vs-B comparison |
 | **Spatial Clusters** | K-Means (silhouette-selected k), DBSCAN, HDBSCAN on standardised district feature vectors; neutral "Cluster A/B/C" profiles; PCA view |
 | **Spatial Relationships** | Pearson (Fisher CI), Spearman, OLS with HC3 SEs, Moran's I on residuals, explicit association ≠ causation notes |
+| **Population & Density** | Official State/UT projections 2011–2036 and Census 2011 district detail: population, people per km², share of India, urban share, sex ratio, literacy, household size, growth — in lakh and crore, with per-lakh rates |
 | **Arrests & Convictions** | Official NCRB State/UT charge-sheeting, investigation pendency, conviction, trial pendency and persons-level rates (2017–2023), recomputed from counts and validated against published rates |
 | **ML Analysis** | Persistence baseline, Poisson GLM, Random Forest, XGBoost on district-year panels; strict temporal split + rolling-origin CV; feature importance and SHAP |
 | **Data Explorer** | Data-quality panel (unknown districts/states, duplicates, missing denominators, invalid coordinates, coverage matrix, matches for review), record browser, validated upload |
@@ -163,7 +164,8 @@ Schema (`backend/app/models/db.py`): `datasets`, `states`, `districts` (MULTIPOL
 |---|---|
 | Boundaries | `python scripts/ingestion/fetch_boundaries.py` then `python scripts/processing/build_boundaries.py` (processed output is already committed) |
 | NCRB crime tables | Download CSV/XLSX from [NCRB Crime in India](https://www.ncrb.gov.in/crime-in-india.html) or [data.gov.in](https://www.data.gov.in/) into `data/raw/` |
-| Population | Census 2011 district PCA from [censusindia.gov.in](https://censusindia.gov.in/) (or projections), columns `state, district, [year], population` |
+| Population (reference layer) | Two official documents; see §8. Projections PDF from [MoHFW](https://main.mohfw.gov.in/) and the Census 2011 PCA from [censusindia.gov.in](https://censusindia.gov.in/census.website/data/census-tables) into `data/raw/` |
+| Population (per dataset) | Optional district table for `import_ncrb.py --population`, columns `state, district, [year], population` |
 | OSM context | `python scripts/ingestion/fetch_osm_context.py --layer all --state DL --district-stats` |
 | Point records | `python scripts/geocoding/assign_points_to_districts.py <csv> --out <dataset>/points.csv.gz` (location, date, category only) |
 | Demo data | `python scripts/processing/generate_demo_data.py` (seeded, reproducible, labelled) |
@@ -211,6 +213,25 @@ python scripts/ingestion/import_ncrb_justice.py
 ```
 
 The import report lists unmapped columns, skipped national/State total rows, unknown States and every published rate that differs from the recomputation by more than 0.15 percentage points. You can also download the CSVs manually from the data.gov.in resource pages into `data/raw/ncrb/<year>/`, or attach tables to a crime dataset with `import_ncrb.py <crime table> --justice <tables...>`.
+
+### Official population reference layer
+
+Used for per-lakh rates and the Population & Density page. Both sources are free public downloads; neither is committed (they are large), so fetch them once:
+
+| File | Source | Size |
+|---|---|---|
+| `data/raw/population_projections/Report_Population_Projection_2019.pdf` | [Population Projections for India and States 2011–2036](https://main.mohfw.gov.in/sites/default/files/Population%20Projection%20Report%202011-2036%20-%20upload_compressed_0.pdf) — Technical Group on Population Projections, National Commission on Population, MoHFW (July 2020) | ~11 MB |
+| `data/raw/census/DDW_PCA0000_2011_Indiastatedist.xlsx` | [Census 2011 Primary Census Abstract](https://censusindia.gov.in/census.website/data/census-tables) — Office of the Registrar General & Census Commissioner | ~1.4 MB |
+
+```bash
+python scripts/ingestion/extract_population_projections.py   # State/UT x year, 2011-2036
+python scripts/ingestion/extract_census2011_pca.py           # 640 districts -> current boundaries
+python scripts/processing/build_population.py                # joins to boundaries, writes the layer
+```
+
+The projection tables print three States/UTs side by side under wrapped headers whose text order does not follow the column order, so each column block is identified by matching its 2011/2016/2021/2026/2031/2036 values against the separately-labelled quinquennial table — a block that does not match exactly one State/UT stops the import. 638 of the 640 Census districts match a current boundary; Jaintia Hills and Karbi Anglong were split after 2011 and are left unassigned, and the 97 districts created since 2011 carry no Census figure rather than an invented one.
+
+State/UT projections then serve as the rate denominator for any dataset that has no population table of its own — NCRB's State/UT tables have none — which is the same series NCRB itself uses. Responses always state which denominator was used.
 
 ## 9. Running the application
 
@@ -283,6 +304,8 @@ Interactive OpenAPI docs at `/docs`. Every analytical response is wrapped as `{d
 | GET | `/api/justice/datasets`, `/api/justice/catalog` | datasets with justice tables; available rates (with reasons when unavailable), years, provenance, rate validation |
 | GET | `/api/justice/rates?rate&year&category&level` | recomputed rate per State/UT with numerator, denominator and NCRB published value |
 | GET | `/api/justice/trends?rate&ids&category` · `/api/justice/export.csv` | national + selected State/UT series · labelled CSV |
+| GET | `/api/population/catalog` · `/api/population/indicator?indicator&level&year` | indicators, years, sources and caveats · one indicator per State/UT or district with class breaks |
+| GET | `/api/population/profile/{id}` · `/api/population/export.csv` | every indicator for one area with its rank · labelled CSV |
 | GET | `/api/ml/status` · POST `/api/ml/train` · GET `/api/ml/results?run_id` | ML runs |
 | GET | `/api/data-quality` | data-quality report |
 | GET | `/api/export/csv`, `/api/export/geojson` | labelled exports (PNG and PDF are generated client-side) |
@@ -296,7 +319,8 @@ Expensive analytics are TTL-cached per dataset; responses are gzip-compressed.
 | Crime in India | NCRB, Ministry of Home Affairs | GoI publication | https://www.ncrb.gov.in/crime-in-india.html |
 | District-wise IPC/SLL crimes | NCRB via OGD Platform India | GODL-India | https://www.data.gov.in/ |
 | Crime in India tables 17A.2 / 18A.2 / 19A.6 (2017–2023) | NCRB via OGD Platform India | GODL-India | https://www.data.gov.in/catalog/crime-india-2023 |
-| Census 2011 PCA | Office of the Registrar General & Census Commissioner | GoI | https://censusindia.gov.in/ |
+| Census 2011 PCA | Office of the Registrar General & Census Commissioner | GoI | https://censusindia.gov.in/census.website/data/census-tables |
+| Population Projections for India and States 2011–2036 | Technical Group on Population Projections, National Commission on Population / MoHFW | GoI | https://main.mohfw.gov.in/ |
 | Local Government Directory | Ministry of Panchayati Raj | GoI | https://lgdirectory.gov.in/ |
 | geoBoundaries IND ADM1/ADM2 (bundled) | geoBoundaries (DataMeet/ECI; Pathways/LGD) | CC BY 2.5 IN / ODbL 1.0 | https://www.geoboundaries.org/ |
 | Survey of India boundaries | Survey of India | NGP 2022 terms | https://onlinemaps.surveyofindia.gov.in/ |
